@@ -3,17 +3,20 @@ $max-width: 1250px;
 
 $font-family: "Montserrat", sans-serif;
 
-$color-background: #101012;
-$color-black: #0c0c0d;
-$color-dark: #1f2023;
-$color-dark-light: #2b2c30;
-$color-select: #1b1b1e;
-$color-title: #1f2023;
-$color-white: #ffffff;
+$color-background: var(--color-background);
+$color-black: var(--color-control);
+$color-dark: var(--color-surface);
+$color-dark-light: var(--color-surface-hover);
+$color-select: var(--color-surface-alt);
+$color-title: var(--color-ghost);
+$color-white: var(--color-text);
+$color-accent-text: var(--color-accent-text);
+$color-gray: var(--color-gray);
+$color-border: var(--color-border);
 $color-yellow: #ffce00;
+$color-ink: #1f2023;
+$color-coin: #101012;
 $color-green: #91d870;
-$color-gray: #868686;
-$color-border: #515151;
 
 $breakpoint-desktop: 1250px;
 $breakpoint-tablet: 1023px;

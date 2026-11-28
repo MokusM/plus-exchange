@@ -20,13 +20,34 @@ export const currencies = [
 ];
 
 export const exchange = {
-	giveLabel: 'Віддаю',
-	giveSelectLabel: 'Валюта, яку віддаю',
-	receiveLabel: 'Отримую',
-	receiveSelectLabel: 'Валюта, яку отримую',
 	defaultGive: '10.0',
-	swapLabel: 'Поміняти валюти місцями',
 	swapIcon: refreshIcon,
-	submit: 'Обмін',
 	rateLabel: 'RATE',
+};
+
+export const exchangeText = {
+	uk: {
+		giveLabel: 'Віддаю',
+		giveSelectLabel: 'Валюта, яку віддаю',
+		receiveLabel: 'Отримую',
+		receiveSelectLabel: 'Валюта, яку отримую',
+		swapLabel: 'Поміняти валюти місцями',
+		submit: 'Обмін',
+	},
+	en: {
+		giveLabel: 'Send',
+		giveSelectLabel: 'Currency to send',
+		receiveLabel: 'Receive',
+		receiveSelectLabel: 'Currency to receive',
+		swapLabel: 'Swap currencies',
+		submit: 'Exchange',
+	},
+	pl: {
+		giveLabel: 'Oddaję',
+		giveSelectLabel: 'Waluta, którą oddaję',
+		receiveLabel: 'Otrzymuję',
+		receiveSelectLabel: 'Waluta, którą otrzymuję',
+		swapLabel: 'Zamień waluty miejscami',
+		submit: 'Wymiana',
+	},
 };

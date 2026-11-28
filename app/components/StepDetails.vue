@@ -1,10 +1,12 @@
 <script setup>
 import BoxField from '~/components/BoxField.vue';
 import ExchangeFilter from '~/components/ExchangeFilter.vue';
-import { details } from '~/constants/steps';
+import { details as detailsTexts } from '~/constants/steps';
+import { useLanguage } from '~/composables/useLanguage';
 import { useExchange } from '~/composables/useExchange';
 
 const { state } = useExchange();
+const details = useLanguage().localize(detailsTexts);
 </script>
 
 <template>
@@ -100,7 +102,7 @@ const { state } = useExchange();
 		padding-right: 35px;
 		font-weight: 500;
 
-		@include font(13px, 16px, rgba(255, 255, 255, 0.5));
+		@include font(13px, 16px, var(--color-text-half));
 
 		@include media($breakpoint-tablet) {
 			padding-right: 10px;
@@ -114,7 +116,7 @@ const { state } = useExchange();
 		margin-right: 7px;
 		font-size: 22px;
 		vertical-align: middle;
-		color: #333438;
+		color: var(--color-icon-dim);
 	}
 
 	&__submit {

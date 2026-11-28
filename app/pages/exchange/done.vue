@@ -1,11 +1,14 @@
 <script setup>
-import { breadcrumbs } from '~/constants/steps';
+import { steps } from '~/constants/steps';
+import { useLanguage } from '~/composables/useLanguage';
 
-useHead({ title: 'Обмін виконано' });
+const text = useLanguage().localize(steps);
+
+useHead({ title: () => text.value.pageTitles.done });
 </script>
 
 <template>
-	<StepsSection :active="4" :crumbs="breadcrumbs.done">
+	<StepsSection :active="4" :crumbs="text.breadcrumbs.done">
 		<StepDone />
 	</StepsSection>
 	<FaqSection />

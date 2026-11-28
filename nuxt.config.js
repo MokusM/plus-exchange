@@ -15,7 +15,7 @@ export default defineNuxtConfig({
 		baseURL: '/',
 		head: {
 			htmlAttrs: { lang: 'uk' },
-			title: 'Головна',
+			title: 'PLUS',
 			meta: [{ name: 'format-detection', content: 'telephone=no' }],
 		},
 	},

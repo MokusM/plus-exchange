@@ -1,10 +1,14 @@
 <script setup>
 import { ref } from 'vue';
 import ExchangeFilter from '~/components/ExchangeFilter.vue';
-import { mainScreen } from '~/constants/main-screen';
-import { exchange } from '~/constants/currencies';
+import { mainScreen as mainScreenTexts, botImageSource } from '~/constants/main-screen';
+import { exchangeText } from '~/constants/currencies';
+import { useLanguage } from '~/composables/useLanguage';
 import { useParallax } from '~/composables/useParallax';
 
+const { localize } = useLanguage();
+const mainScreen = localize(mainScreenTexts);
+const text = localize(exchangeText);
 const plus = ref(null);
 const title = ref(null);
 
@@ -23,7 +27,7 @@ useParallax(() => [
 			<h1 ref="title" class="main-screen__title">{{ mainScreen.title }}</h1>
 			<div class="main-screen__row">
 				<a href="#" class="main-screen__bot" @click.prevent>
-					<img class="main-screen__bot-image" :src="mainScreen.botImage" :alt="mainScreen.botTitle" />
+					<img class="main-screen__bot-image" :src="botImageSource" :alt="mainScreen.botTitle" />
 				</a>
 				<ul class="main-info">
 					<li v-for="(item, index) in mainScreen.info" :key="`main-info-item-${index}`" class="main-info__item">
@@ -33,7 +37,7 @@ useParallax(() => [
 			</div>
 			<form @submit.prevent="navigateTo('/exchange')">
 				<ExchangeFilter>
-					<button type="submit" class="button button--yellow">{{ exchange.submit }}</button>
+					<button type="submit" class="button button--yellow">{{ text.submit }}</button>
 				</ExchangeFilter>
 			</form>
 		</div>
@@ -64,7 +68,7 @@ useParallax(() => [
 		top: 0;
 		display: block;
 		font-size: 520px;
-		color: $color-dark;
+		color: $color-title;
 		opacity: 0.2;
 	}
 
@@ -126,7 +130,7 @@ useParallax(() => [
 
 	&__item {
 		padding: 0 30px;
-		border-right: 1px solid #3f3f3f;
+		border-right: 1px solid var(--color-line);
 		font-weight: 500;
 		opacity: 0.5;
 

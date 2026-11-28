@@ -1,11 +1,14 @@
 <script setup>
-import { breadcrumbs } from '~/constants/steps';
+import { steps } from '~/constants/steps';
+import { useLanguage } from '~/composables/useLanguage';
 
-useHead({ title: 'Очікування депозиту' });
+const text = useLanguage().localize(steps);
+
+useHead({ title: () => text.value.pageTitles.deposit });
 </script>
 
 <template>
-	<StepsSection :active="1" :crumbs="breadcrumbs.exchange">
+	<StepsSection :active="1" :crumbs="text.breadcrumbs.exchange">
 		<StepDeposit />
 	</StepsSection>
 	<FaqSection />

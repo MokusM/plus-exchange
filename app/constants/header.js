@@ -1,14 +1,20 @@
 import ukraineFlag from '~/assets/img/ukraine.svg';
-
-export const languageLabel = 'Мова';
+import britainFlag from '~/assets/img/britain.svg';
+import polandFlag from '~/assets/img/poland.svg';
 
 export const languages = [
-	{ title: 'Українська', flag: ukraineFlag },
-	{ title: 'Українська', flag: ukraineFlag },
-	{ title: 'Українська', flag: ukraineFlag },
+	{ code: 'uk', title: 'Українська', flag: ukraineFlag },
+	{ code: 'en', title: 'English', flag: britainFlag },
+	{ code: 'pl', title: 'Polski', flag: polandFlag },
 ];
 
 export const themes = [
-	{ title: 'Темна тема', icon: 'icon-night' },
-	{ title: 'Світла тема', icon: 'icon-sun' },
+	{ mode: 'dark', icon: 'icon-night' },
+	{ mode: 'light', icon: 'icon-sun' },
 ];
+
+export const header = {
+	uk: { languageLabel: 'Мова', themes: ['Темна тема', 'Світла тема'] },
+	en: { languageLabel: 'Language', themes: ['Dark theme', 'Light theme'] },
+	pl: { languageLabel: 'Język', themes: ['Motyw ciemny', 'Motyw jasny'] },
+};

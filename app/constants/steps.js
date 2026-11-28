@@ -1,56 +1,156 @@
-export const steps = {
-	title: 'Конвертер',
-	titleDesktop: 'криптовалюти',
-	list: [
-		{ title: 'Деталі', to: '/exchange' },
-		{ title: 'Очікування депозиту', to: '/exchange/deposit' },
-		{ title: 'Підтвердження' },
-		{ title: 'Обмін' },
-		{ title: 'Завершення', to: '/exchange/done' },
-	],
-};
+const routes = ['/exchange', '/exchange/deposit', null, null, '/exchange/done'];
 
-export const breadcrumbs = {
-	exchange: [{ title: 'PLUS', to: '/' }, { title: 'Обмін' }],
-	done: [{ title: 'PLUS', to: '/' }, { title: 'Обмін', to: '/exchange' }, { title: 'Виконано' }],
+const list = (titles) => titles.map((title, index) => ({ title, to: routes[index] }));
+
+export const steps = {
+	uk: {
+		title: 'Конвертер',
+		titleDesktop: 'криптовалюти',
+		list: list(['Деталі', 'Очікування депозиту', 'Підтвердження', 'Обмін', 'Завершення']),
+		breadcrumbs: {
+			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Обмін' }],
+			done: [{ title: 'PLUS', to: '/' }, { title: 'Обмін', to: '/exchange' }, { title: 'Виконано' }],
+		},
+		pageTitles: { home: 'Головна', details: 'Обмін', deposit: 'Очікування депозиту', done: 'Обмін виконано' },
+		description: 'PLUS — обмін криптовалют без реєстрації за фіксованим курсом. Демонстраційна версія інтерфейсу.',
+	},
+	en: {
+		title: 'Crypto',
+		titleDesktop: 'converter',
+		list: list(['Details', 'Awaiting deposit', 'Confirmation', 'Exchange', 'Completion']),
+		breadcrumbs: {
+			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Exchange' }],
+			done: [{ title: 'PLUS', to: '/' }, { title: 'Exchange', to: '/exchange' }, { title: 'Completed' }],
+		},
+		pageTitles: { home: 'Home', details: 'Exchange', deposit: 'Awaiting deposit', done: 'Exchange completed' },
+		description: 'PLUS is a no-registration crypto exchange with a fixed rate. Interface demo.',
+	},
+	pl: {
+		title: 'Konwerter',
+		titleDesktop: 'kryptowalut',
+		list: list(['Szczegóły', 'Oczekiwanie na depozyt', 'Potwierdzenie', 'Wymiana', 'Zakończenie']),
+		breadcrumbs: {
+			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Wymiana' }],
+			done: [{ title: 'PLUS', to: '/' }, { title: 'Wymiana', to: '/exchange' }, { title: 'Wykonano' }],
+		},
+		pageTitles: { home: 'Strona główna', details: 'Wymiana', deposit: 'Oczekiwanie na depozyt', done: 'Wymiana wykonana' },
+		description: 'PLUS to wymiana kryptowalut bez rejestracji po stałym kursie. Wersja demonstracyjna interfejsu.',
+	},
 };
 
 export const details = {
-	title: '1. Оберіть монети для обміну та вкажіть суму.',
-	description: 'Будь ласка, уважно перевірте адресу отримувача й деталі замовлення, потім натисніть кнопку «Обмін»',
-	address: { label: 'Адреса', placeholder: 'Введіть адресу гаманця ...' },
-	identifier: { label: 'Ідентифікатор', placeholder: 'Введіть ідентифікатор ...' },
-	email: { label: 'Пошта', placeholder: 'Ваш email ...' },
-	checks: [
-		{ title: 'Не запам’ятовувати введені дані' },
-		{ title: 'З правилами сервісу ознайомлений і згоден', required: true },
-		{ title: 'Отримати деталі на пошту' },
-	],
-	info: 'Остаточний обмінний курс буде фіксованим',
-	submit: 'Обмін',
+	uk: {
+		title: '1. Оберіть монети для обміну та вкажіть суму.',
+		description: 'Будь ласка, уважно перевірте адресу отримувача й деталі замовлення, потім натисніть кнопку «Обмін»',
+		address: { label: 'Адреса', placeholder: 'Введіть адресу гаманця ...' },
+		identifier: { label: 'Ідентифікатор', placeholder: 'Введіть ідентифікатор ...' },
+		email: { label: 'Пошта', placeholder: 'Ваш email ...' },
+		checks: [
+			{ title: 'Не запам’ятовувати введені дані' },
+			{ title: 'З правилами сервісу ознайомлений і згоден', required: true },
+			{ title: 'Отримати деталі на пошту' },
+		],
+		info: 'Остаточний обмінний курс буде фіксованим',
+		submit: 'Обмін',
+	},
+	en: {
+		title: '1. Choose the coins to exchange and enter the amount.',
+		description: 'Please check the recipient address and the order details carefully, then press the “Exchange” button',
+		address: { label: 'Address', placeholder: 'Enter your wallet address ...' },
+		identifier: { label: 'Identifier', placeholder: 'Enter the identifier ...' },
+		email: { label: 'Email', placeholder: 'Your email ...' },
+		checks: [
+			{ title: 'Don’t remember the entered data' },
+			{ title: 'I have read and agree to the service rules', required: true },
+			{ title: 'Send the details to my email' },
+		],
+		info: 'The final exchange rate will be fixed',
+		submit: 'Exchange',
+	},
+	pl: {
+		title: '1. Wybierz monety do wymiany i podaj kwotę.',
+		description: 'Prosimy dokładnie sprawdzić adres odbiorcy i szczegóły zamówienia, a następnie kliknąć przycisk „Wymiana”',
+		address: { label: 'Adres', placeholder: 'Wpisz adres portfela ...' },
+		identifier: { label: 'Identyfikator', placeholder: 'Wpisz identyfikator ...' },
+		email: { label: 'E-mail', placeholder: 'Twój e-mail ...' },
+		checks: [
+			{ title: 'Nie zapamiętuj wprowadzonych danych' },
+			{ title: 'Zapoznałem się z regulaminem i akceptuję go', required: true },
+			{ title: 'Wyślij szczegóły na e-mail' },
+		],
+		info: 'Ostateczny kurs wymiany będzie stały',
+		submit: 'Wymiana',
+	},
 };
 
 export const deposit = {
-	title: '2. Надсилаємо',
-	copyLabel: 'Скопіювати суму',
-	description: 'Обмін почнеться автоматично, щойно депозит надійде на вказану нижче адресу.',
-	addressTitle: 'Адреса депозиту',
+	uk: {
+		title: '2. Надсилаємо',
+		copyLabel: 'Скопіювати суму',
+		description: 'Обмін почнеться автоматично, щойно депозит надійде на вказану нижче адресу.',
+		addressTitle: 'Адреса депозиту',
+		infoTitle: 'Деталі заявки',
+		receiveTitle: 'Ви отримуєте',
+		depositTitle: 'Депозит',
+		note: 'Більше нічого робити не потрібно: після підтвердження платежу сторінка оновиться автоматично',
+	},
+	en: {
+		title: '2. Sending',
+		copyLabel: 'Copy the amount',
+		description: 'The exchange will start automatically as soon as the deposit arrives at the address below.',
+		addressTitle: 'Deposit address',
+		infoTitle: 'Order details',
+		receiveTitle: 'You receive',
+		depositTitle: 'Deposit',
+		note: 'There is nothing else to do: the page will update automatically once the payment is confirmed',
+	},
+	pl: {
+		title: '2. Wysyłamy',
+		copyLabel: 'Skopiuj kwotę',
+		description: 'Wymiana rozpocznie się automatycznie, gdy tylko depozyt dotrze na podany niżej adres.',
+		addressTitle: 'Adres depozytu',
+		infoTitle: 'Szczegóły zlecenia',
+		receiveTitle: 'Otrzymujesz',
+		depositTitle: 'Depozyt',
+		note: 'Nie musisz nic więcej robić: po potwierdzeniu płatności strona odświeży się automatycznie',
+	},
+};
+
+export const depositStatic = {
 	copy: 'Copy',
 	copied: 'Copied',
 	rateLock: 'The rate is fixed for 30 minutes',
-	infoTitle: 'Деталі заявки',
-	receiveTitle: 'Ви отримуєте',
-	depositTitle: 'Депозит',
-	note: 'Більше нічого робити не потрібно: після підтвердження платежу сторінка оновиться автоматично',
 };
 
 export const done = {
-	title: 'Обмін виконано',
-	text: 'Обмін почнеться автоматично, щойно депозит надійде на вказану нижче адресу.',
-	infoTitle: 'Деталі обміну',
-	time: 'Час, витрачений на цей обмін: 00:06:54',
-	receiveTitle: 'Обмін на',
-	depositTitle: 'Депозит',
-	newExchange: 'Новий обмін',
-	support: 'Підтримка',
+	uk: {
+		title: 'Обмін виконано',
+		text: 'Обмін почнеться автоматично, щойно депозит надійде на вказану нижче адресу.',
+		infoTitle: 'Деталі обміну',
+		time: 'Час, витрачений на цей обмін: 00:06:54',
+		receiveTitle: 'Обмін на',
+		depositTitle: 'Депозит',
+		newExchange: 'Новий обмін',
+		support: 'Підтримка',
+	},
+	en: {
+		title: 'Exchange completed',
+		text: 'The exchange will start automatically as soon as the deposit arrives at the address below.',
+		infoTitle: 'Exchange details',
+		time: 'Time spent on this exchange: 00:06:54',
+		receiveTitle: 'Exchanged for',
+		depositTitle: 'Deposit',
+		newExchange: 'New exchange',
+		support: 'Support',
+	},
+	pl: {
+		title: 'Wymiana wykonana',
+		text: 'Wymiana rozpocznie się automatycznie, gdy tylko depozyt dotrze na podany niżej adres.',
+		infoTitle: 'Szczegóły wymiany',
+		time: 'Czas poświęcony na tę wymianę: 00:06:54',
+		receiveTitle: 'Wymiana na',
+		depositTitle: 'Depozyt',
+		newExchange: 'Nowa wymiana',
+		support: 'Pomoc',
+	},
 };

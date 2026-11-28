@@ -1,21 +1,24 @@
 <script setup>
-import { copyright, footerLinks } from '~/constants/footer';
+import { footer as footerTexts } from '~/constants/footer';
+import { useLanguage } from '~/composables/useLanguage';
+
+const footer = useLanguage().localize(footerTexts);
 </script>
 
 <template>
 	<footer class="footer">
 		<div class="wrapper">
 			<div class="footer__row">
-				<div class="footer__copyright">{{ copyright }}</div>
+				<div class="footer__copyright">{{ footer.copyright }}</div>
 				<a
-					v-for="(link, index) in footerLinks"
+					v-for="(link, index) in footer.links"
 					:key="`footer-link-${index}`"
 					href="#"
 					class="footer__link"
 					:class="{ 'footer__link--first': index === 0 }"
 					@click.prevent
 				>
-					{{ link.title }}
+					{{ link }}
 				</a>
 			</div>
 		</div>
@@ -32,7 +35,7 @@ import { copyright, footerLinks } from '~/constants/footer';
 		display: flex;
 		justify-content: space-between;
 		padding: 65px 0;
-		border-top: 1px solid rgba(229, 229, 229, 0.2);
+		border-top: 1px solid var(--color-footer-line);
 
 		@include media($breakpoint-mobile) {
 			flex-direction: column;
@@ -55,7 +58,7 @@ import { copyright, footerLinks } from '~/constants/footer';
 		@include font(14px, 17px, $color-white);
 
 		&:hover {
-			color: $color-yellow;
+			color: $color-accent-text;
 		}
 
 		&--first {

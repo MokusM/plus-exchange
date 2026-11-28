@@ -77,7 +77,7 @@ defineProps({
 		@include font(16px, 20px, $color-white);
 
 		span {
-			color: #737373;
+			color: var(--color-gray);
 		}
 	}
 
@@ -86,10 +86,10 @@ defineProps({
 		align-items: center;
 		padding: 30px 30px;
 		border-radius: 4px 4px 0px 0px;
-		background: #252824;
+		background: var(--color-success-background);
 		font-weight: normal;
 
-		@include font(14px, 17px, $color-green);
+		@include font(14px, 17px, var(--color-success-text));
 
 		@include media($breakpoint-mobile) {
 			padding: 30px 30px 30px 20px;
@@ -100,7 +100,7 @@ defineProps({
 		width: 21px;
 		height: 21px;
 		font-size: 21px;
-		color: $color-green;
+		color: var(--color-success-text);
 	}
 
 	&__time-text {
@@ -139,7 +139,7 @@ defineProps({
 		width: 30px;
 		height: 30px;
 		border-radius: 24px;
-		background: $color-dark;
+		background: $color-coin;
 	}
 
 	&__icon-image {
@@ -180,7 +180,7 @@ defineProps({
 		@include font(14px, 17px, $color-white);
 
 		span {
-			color: $color-yellow;
+			color: $color-accent-text;
 		}
 	}
 

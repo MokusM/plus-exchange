@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
-import { steps } from '~/constants/steps';
+import { steps as stepsTexts } from '~/constants/steps';
+import { useLanguage } from '~/composables/useLanguage';
 import { useParallax } from '~/composables/useParallax';
 
 defineProps({
@@ -8,6 +9,7 @@ defineProps({
 	crumbs: { type: Array, required: true },
 });
 
+const steps = useLanguage().localize(stepsTexts);
 const title = ref(null);
 
 useParallax(() => [[title.value, 105]]);
@@ -133,7 +135,7 @@ useParallax(() => [[title.value, 105]]);
 		padding: 0 11px;
 		font-weight: 500;
 
-		@include font(14px, 17px, $color-yellow);
+		@include font(14px, 17px, $color-accent-text);
 
 		&:first-child {
 			padding-left: 0;
@@ -179,7 +181,7 @@ useParallax(() => [[title.value, 105]]);
 			}
 
 			.steps-list__number {
-				color: $color-yellow;
+				color: $color-accent-text;
 			}
 		}
 	}

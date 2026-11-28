@@ -1,7 +1,8 @@
 <script setup>
 import BoxField from '~/components/BoxField.vue';
 import CurrencySelect from '~/components/CurrencySelect.vue';
-import { exchange } from '~/constants/currencies';
+import { exchange, exchangeText } from '~/constants/currencies';
+import { useLanguage } from '~/composables/useLanguage';
 import { useExchange } from '~/composables/useExchange';
 
 defineProps({
@@ -9,6 +10,7 @@ defineProps({
 });
 
 const { state, from, to, setGive, setReceive, setFrom, setTo, swap } = useExchange();
+const text = useLanguage().localize(exchangeText);
 </script>
 
 <template>
@@ -16,28 +18,28 @@ const { state, from, to, setGive, setReceive, setFrom, setTo, swap } = useExchan
 		<div class="exchange-filter__col exchange-filter__col--give">
 			<BoxField
 				class="exchange-filter__field"
-				:label="exchange.giveLabel"
+				:label="text.giveLabel"
 				name="give"
 				required
 				:model-value="state.give"
 				@update:model-value="setGive"
 			>
-				<CurrencySelect :label="exchange.giveSelectLabel" :model-value="from" @update:model-value="setFrom" />
+				<CurrencySelect :label="text.giveSelectLabel" :model-value="from" @update:model-value="setFrom" />
 			</BoxField>
 		</div>
-		<button type="button" class="exchange-filter__swap" :aria-label="exchange.swapLabel" @click="swap">
+		<button type="button" class="exchange-filter__swap" :aria-label="text.swapLabel" @click="swap">
 			<img class="exchange-filter__swap-image" :src="exchange.swapIcon" alt="" />
 		</button>
 		<div class="exchange-filter__col exchange-filter__col--receive">
 			<BoxField
 				class="exchange-filter__field"
-				:label="exchange.receiveLabel"
+				:label="text.receiveLabel"
 				name="receive"
 				required
 				:model-value="state.receive"
 				@update:model-value="setReceive"
 			>
-				<CurrencySelect :label="exchange.receiveSelectLabel" :model-value="to" @update:model-value="setTo" />
+				<CurrencySelect :label="text.receiveSelectLabel" :model-value="to" @update:model-value="setTo" />
 			</BoxField>
 		</div>
 		<div v-if="$slots.default" class="exchange-filter__col exchange-filter__col--button">

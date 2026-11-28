@@ -1,9 +1,11 @@
 <script setup>
 import { ref } from 'vue';
 import gsap from 'gsap';
-import { faq } from '~/constants/faq';
+import { faq as faqTexts } from '~/constants/faq';
+import { useLanguage } from '~/composables/useLanguage';
 import { useParallax } from '~/composables/useParallax';
 
+const faq = useLanguage().localize(faqTexts);
 const title = ref(null);
 const plusFirst = ref(null);
 const plusSecond = ref(null);
@@ -88,7 +90,7 @@ const toggle = (index) => {
 	}
 
 	&__plus {
-		color: $color-dark;
+		color: $color-title;
 		opacity: 0.5;
 
 		&--first {
@@ -129,7 +131,7 @@ const toggle = (index) => {
 		left: 0;
 		width: 100%;
 		height: 1px;
-		background: #e5e5e5;
+		background: var(--color-faq-line);
 		overflow: hidden;
 
 		&::before {
@@ -167,7 +169,7 @@ const toggle = (index) => {
 		}
 
 		&:hover {
-			color: $color-yellow;
+			color: $color-accent-text;
 		}
 	}
 
@@ -197,7 +199,7 @@ const toggle = (index) => {
 
 		.faq-item__link {
 			padding-bottom: 24px;
-			color: $color-yellow;
+			color: $color-accent-text;
 		}
 
 		.faq-item__icon {

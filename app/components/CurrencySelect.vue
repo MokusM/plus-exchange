@@ -113,7 +113,7 @@ onClickOutside(root, () => {
 		font-weight: normal;
 		transition: none;
 
-		@include font(18px, 22px, #999);
+		@include font(18px, 22px, var(--color-text-dim));
 
 		@include media($breakpoint-mobile) {
 			height: 85px;
@@ -140,7 +140,7 @@ onClickOutside(root, () => {
 		height: 30px;
 		margin-right: 19px;
 		border-radius: 50%;
-		background: $color-background;
+		background: $color-coin;
 	}
 
 	&__icon-image {

@@ -3,22 +3,24 @@ import { computed } from 'vue';
 import { renderSVG } from 'uqr';
 import { useClipboard } from '@vueuse/core';
 import OrderInfo from '~/components/OrderInfo.vue';
-import { deposit } from '~/constants/steps';
+import { deposit as depositTexts, depositStatic } from '~/constants/steps';
 import { order } from '~/constants/order';
 import { useExchange } from '~/composables/useExchange';
+import { useLanguage } from '~/composables/useLanguage';
 
 const { state, from, to, giveAmount, rate } = useExchange();
+const deposit = useLanguage().localize(depositTexts);
 const qr = renderSVG(order.depositAddress, { border: 2 });
 
 const items = computed(() => [
 	{
-		title: deposit.receiveTitle,
+		title: deposit.value.receiveTitle,
 		icon: to.value.icon,
 		value: state.value.address || order.receiveAddress,
 		text: state.value.identifier || order.identifier,
 	},
 	{
-		title: deposit.depositTitle,
+		title: deposit.value.depositTitle,
 		icon: from.value.icon,
 		value: giveAmount.value,
 	},
@@ -45,10 +47,10 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 				<span class="deposit-address__value">{{ order.depositAddress }}</span>
 			</div>
 			<button type="button" class="deposit-address__copy" @click="copy(order.depositAddress)">
-				{{ copied && copiedText === order.depositAddress ? deposit.copied : deposit.copy }}
+				{{ copied && copiedText === order.depositAddress ? depositStatic.copied : depositStatic.copy }}
 				<i class="deposit-address__copy-icon icon-copy"></i>
 			</button>
-			<div class="deposit-address__rate"><i class="deposit-address__rate-icon icon-lock-time"></i> <span>{{ deposit.rateLock }}</span></div>
+			<div class="deposit-address__rate"><i class="deposit-address__rate-icon icon-lock-time"></i> <span>{{ depositStatic.rateLock }}</span></div>
 			<br />
 			<div class="deposit-address__id">{{ order.idLabel }} {{ order.id }}</div>
 			<div class="deposit-address__qr" v-html="qr"></div>
@@ -64,7 +66,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 <style scoped lang="scss">
 .step-deposit {
 	&__amount {
-		color: $color-yellow;
+		color: $color-accent-text;
 	}
 
 	&__copy {
@@ -78,11 +80,11 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		background: $color-dark;
 		font-size: 14px;
 		vertical-align: middle;
-		color: $color-yellow;
+		color: $color-accent-text;
 
 		&:hover {
 			background: $color-yellow;
-			color: $color-dark;
+			color: $color-ink;
 		}
 	}
 
@@ -151,7 +153,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		width: 30px;
 		height: 30px;
 		border-radius: 50%;
-		background: $color-background;
+		background: $color-coin;
 	}
 
 	&__icon-image {
@@ -183,7 +185,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		&:hover {
 			.deposit-address__copy-icon {
 				background: $color-yellow;
-				color: $color-dark;
+				color: $color-ink;
 			}
 		}
 	}
@@ -198,7 +200,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		border-radius: 4px;
 		background: $color-dark;
 		font-size: 15px;
-		color: $color-yellow;
+		color: $color-accent-text;
 	}
 
 	&__rate {
@@ -273,7 +275,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 	align-items: center;
 	padding: 16px 16px 16px 16px;
 	border-radius: 4px;
-	background: #282824;
+	background: var(--color-note-background);
 
 	&__icon {
 		display: flex;
@@ -283,7 +285,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		height: 21px;
 		border-radius: 50%;
 		background: $color-yellow;
-		color: $color-dark;
+		color: $color-ink;
 	}
 
 	&__text {
@@ -291,7 +293,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		padding-left: 10px;
 		font-weight: 500;
 
-		@include font(14px, 17px, $color-yellow);
+		@include font(14px, 17px, $color-accent-text);
 
 		@include media($breakpoint-mobile) {
 			font-size: 13px;

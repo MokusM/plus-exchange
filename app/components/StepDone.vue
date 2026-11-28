@@ -2,23 +2,25 @@
 import { ref, computed } from 'vue';
 import OrderInfo from '~/components/OrderInfo.vue';
 import SupportPopup from '~/components/SupportPopup.vue';
-import { done } from '~/constants/steps';
+import { done as doneTexts } from '~/constants/steps';
 import { order } from '~/constants/order';
 import { useExchange } from '~/composables/useExchange';
+import { useLanguage } from '~/composables/useLanguage';
 
 const { state, from, to, giveAmount, receiveAmount, rate, finish } = useExchange();
+const done = useLanguage().localize(doneTexts);
 const isPopupOpen = ref(false);
 
 const items = computed(() => [
 	{
-		title: done.receiveTitle,
+		title: done.value.receiveTitle,
 		icon: to.value.icon,
 		value: receiveAmount.value,
 		text: state.value.address || order.payoutAddress,
 		hash: order.hash,
 	},
 	{
-		title: done.depositTitle,
+		title: done.value.depositTitle,
 		icon: from.value.icon,
 		value: giveAmount.value,
 		text: order.payoutAddress,
@@ -55,7 +57,7 @@ const items = computed(() => [
 		background: $color-green;
 		font-size: 13px;
 		vertical-align: middle;
-		color: $color-dark;
+		color: $color-ink;
 
 		@include media($breakpoint-mobile) {
 			width: 20px;

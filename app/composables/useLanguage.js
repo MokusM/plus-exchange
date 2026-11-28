@@ -1,0 +1,16 @@
+import { computed } from 'vue';
+import { useStorage, createSharedComposable } from '@vueuse/core';
+import { languages } from '~/constants/header';
+
+export const useLanguage = createSharedComposable(() => {
+	const code = useStorage('plus-language', languages[0].code, undefined, { initOnMounted: true });
+	const language = computed(() => languages.find((item) => item.code === code.value) || languages[0]);
+
+	const setLanguage = (value) => {
+		code.value = value;
+	};
+
+	const localize = (texts) => computed(() => texts[language.value.code]);
+
+	return { language, setLanguage, localize };
+});

@@ -1,8 +1,10 @@
 <script setup>
 import { reactive } from 'vue';
 import BoxField from '~/components/BoxField.vue';
-import { support } from '~/constants/support';
+import { support as supportTexts, supportEmail } from '~/constants/support';
+import { useLanguage } from '~/composables/useLanguage';
 
+const support = useLanguage().localize(supportTexts);
 const isOpen = defineModel({ type: Boolean, default: false });
 const form = reactive({ name: '', email: '', message: '' });
 
@@ -40,7 +42,7 @@ const submit = () => {
 					<button type="submit" class="button button--yellow support-popup__submit">{{ support.submit }}</button>
 				</form>
 				<div class="support-popup__note">
-					{{ support.note }} <a :href="`mailto:${support.email}`">{{ support.email }}</a>
+					{{ support.note }} <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a>
 				</div>
 			</div>
 		</div>
@@ -57,7 +59,7 @@ const submit = () => {
 	z-index: 8010;
 	display: flex;
 	padding: 20px 0;
-	background: rgba(0, 0, 0, 0.9);
+	background: var(--color-overlay);
 	overflow: auto;
 
 	&__window {
@@ -80,7 +82,7 @@ const submit = () => {
 		width: 20px;
 		height: 20px;
 		font-size: 20px;
-		color: $color-yellow;
+		color: $color-accent-text;
 
 		@include media($breakpoint-mobile) {
 			top: 20px;

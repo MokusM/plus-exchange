@@ -1,8 +1,10 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { advantages } from '~/constants/advantages';
+import { advantages as advantagesTexts } from '~/constants/advantages';
+import { useLanguage } from '~/composables/useLanguage';
 import { useParallax } from '~/composables/useParallax';
 
+const advantages = useLanguage().localize(advantagesTexts);
 const title = ref(null);
 const pluses = ref([]);
 const active = ref(1);
@@ -43,7 +45,7 @@ onBeforeUnmount(() => clearInterval(timer));
 					>
 						<button type="button" class="advanced-nav__link" @click="active = index">
 							<svg class="advanced-nav__icon" width="20" height="20" viewBox="0 0 20 20">
-								<circle cx="10" cy="10" r="8" stroke="#40360e" />
+								<circle cx="10" cy="10" r="8" class="advanced-nav__ring" />
 								<circle class="advanced-nav__circle" cx="10" cy="10" r="8" />
 							</svg>
 							<span>{{ item.title }}</span>
@@ -242,6 +244,11 @@ onBeforeUnmount(() => clearInterval(timer));
 		}
 	}
 
+	&__ring {
+		fill: none;
+		stroke: var(--color-ring);
+	}
+
 	&__circle {
 		fill: none;
 		stroke: $color-yellow;
@@ -314,7 +321,7 @@ onBeforeUnmount(() => clearInterval(timer));
 	&__plus {
 		position: relative;
 		font-size: 439px;
-		color: $color-dark;
+		color: $color-title;
 		opacity: 0.5;
 
 		@include media($breakpoint-tablet) {
@@ -327,7 +334,7 @@ onBeforeUnmount(() => clearInterval(timer));
 		z-index: 2;
 		font-weight: 600;
 
-		@include font(42px, 64px, #b5b5b5);
+		@include font(42px, 64px, var(--color-text-soft));
 
 		@include media($breakpoint-desktop) {
 			font-size: 36px;
@@ -340,7 +347,7 @@ onBeforeUnmount(() => clearInterval(timer));
 		}
 
 		:deep(span) {
-			color: $color-yellow;
+			color: $color-accent-text;
 		}
 	}
 }
