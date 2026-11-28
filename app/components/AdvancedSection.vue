@@ -1,0 +1,357 @@
+<script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { advantages } from '~/constants/advantages';
+import { useParallax } from '~/composables/useParallax';
+
+const title = ref(null);
+const pluses = ref([]);
+const active = ref(1);
+let timer = null;
+
+useParallax(() => [
+	[title.value, 112],
+	[pluses.value, 85],
+]);
+
+onMounted(() => {
+	timer = setInterval(() => {
+		active.value = (active.value + 1) % advantages.items.length;
+	}, 5000);
+});
+
+onBeforeUnmount(() => clearInterval(timer));
+</script>
+
+<template>
+	<section class="advanced">
+		<div class="wrapper">
+			<h2
+				ref="title"
+				class="advanced__title"
+				:data-before="advantages.items[0].title"
+				:data-after="advantages.items[2].title"
+			>
+				{{ advantages.title }}
+			</h2>
+			<div class="advanced__tabs">
+				<ul class="advanced-nav">
+					<li
+						v-for="(item, index) in advantages.items"
+						:key="`advanced-nav-item-${index}`"
+						class="advanced-nav__item"
+						:class="{ 'advanced-nav__item--active': index === active }"
+					>
+						<button type="button" class="advanced-nav__link" @click="active = index">
+							<svg class="advanced-nav__icon" width="20" height="20" viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8" stroke="#40360e" />
+								<circle class="advanced-nav__circle" cx="10" cy="10" r="8" />
+							</svg>
+							<span>{{ item.title }}</span>
+						</button>
+					</li>
+				</ul>
+				<div class="advanced__content">
+					<div
+						v-for="(item, index) in advantages.items"
+						:key="`advanced-item-${index}`"
+						class="advanced-item"
+						:class="{ 'advanced-item--hidden': index !== active }"
+					>
+						<div class="advanced-item__plus-wrapper">
+							<div ref="pluses" class="advanced-item__plus icon-plus"></div>
+						</div>
+						<p class="advanced-item__text" v-html="item.text"></p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</template>
+
+<style scoped lang="scss">
+.advanced {
+	padding-bottom: 58px;
+
+	@include media($breakpoint-mobile) {
+		padding-bottom: 15px;
+	}
+
+	&__title {
+		position: relative;
+		margin-bottom: 54px;
+		padding: 15px 0;
+		font-weight: 700;
+		text-transform: uppercase;
+
+		@include font(70px, 85px, $color-title);
+
+		@include media-between($breakpoint-mobile + 1, $breakpoint-tablet) {
+			font-size: 42px;
+			line-height: 60px;
+		}
+
+		@include media($breakpoint-mobile) {
+			display: none;
+		}
+
+		&::before {
+			content: attr(data-before);
+			position: absolute;
+			top: 18px;
+			right: calc(100% + 18px);
+			white-space: nowrap;
+			opacity: 0.3;
+		}
+
+		&::after {
+			content: attr(data-after);
+			position: absolute;
+			top: 18px;
+			left: calc(100% + 18px);
+			white-space: nowrap;
+			opacity: 0.3;
+		}
+	}
+
+	&__tabs {
+		display: flex;
+
+		@include media($breakpoint-tablet) {
+			display: block;
+		}
+	}
+
+	&__content {
+		width: 51%;
+
+		@include media($breakpoint-tablet) {
+			width: 100%;
+		}
+
+		@include media($breakpoint-mobile) {
+			width: calc(100% + 10px);
+			margin: 0 -5px 0 -5px;
+		}
+	}
+}
+
+.advanced-nav {
+	width: 49%;
+	padding-top: 15px;
+
+	@include media($breakpoint-tablet) {
+		display: flex;
+		justify-content: space-between;
+		width: 100%;
+		margin-bottom: 35px;
+	}
+
+	@include media($breakpoint-mobile) {
+		margin-bottom: 32px;
+		padding: 0;
+	}
+
+	&__item {
+		display: block;
+		margin-bottom: 40px;
+
+		@include media($breakpoint-tablet) {
+			margin-bottom: 0;
+		}
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__link {
+		position: relative;
+		display: block;
+		width: 100%;
+		padding: 5px 11px;
+		font-weight: 500;
+		text-transform: uppercase;
+		opacity: 0.5;
+
+		@include font(24px, 29px, $color-white);
+
+		@include media($breakpoint-desktop) {
+			font-size: 20px;
+		}
+
+		@include media($breakpoint-tablet) {
+			padding: 0 0 8px 0;
+			font-size: 18px;
+		}
+
+		@include media($breakpoint-mobile) {
+			padding: 0 0 10px;
+			font-size: 12px;
+			line-height: 15px;
+		}
+
+		@include media($breakpoint-small) {
+			font-size: 11px;
+		}
+
+		&:hover {
+			opacity: 1;
+		}
+
+		&::before {
+			@include media($breakpoint-tablet) {
+				content: "";
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				display: none;
+				width: 100%;
+				height: 2px;
+				background: $color-white;
+				opacity: 0.1;
+			}
+		}
+
+		&::after {
+			@include media($breakpoint-tablet) {
+				content: "";
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				width: 0;
+				height: 2px;
+				background: $color-yellow;
+			}
+		}
+	}
+
+	&__icon {
+		position: absolute;
+		left: 8px;
+		top: 8px;
+		width: 24px;
+		height: 24px;
+		opacity: 0;
+
+		@include media($breakpoint-tablet) {
+			display: none;
+		}
+
+		circle {
+			stroke-width: 2;
+		}
+	}
+
+	&__circle {
+		fill: none;
+		stroke: $color-yellow;
+		stroke-dasharray: 300;
+		stroke-dashoffset: 300;
+		transition: all 4s ease-in-out;
+	}
+
+	&__item--active {
+		.advanced-nav__link {
+			padding-left: 54px;
+			opacity: 1;
+
+			@include media($breakpoint-tablet) {
+				padding-left: 0;
+
+				&::before {
+					display: block;
+				}
+
+				&::after {
+					width: 100%;
+					transition: all 4.8s linear;
+				}
+			}
+		}
+
+		.advanced-nav__icon {
+			opacity: 1;
+			transition: all 0s 0.2s;
+		}
+
+		.advanced-nav__circle {
+			animation: advanced-nav-dash 24.8s linear infinite;
+		}
+	}
+}
+
+.advanced-item {
+	position: relative;
+
+	@include media($breakpoint-mobile) {
+		padding-bottom: 60px;
+	}
+
+	&--hidden {
+		position: absolute;
+		left: 0;
+		top: 0;
+		z-index: -1;
+		width: 0;
+		height: 0;
+		overflow: hidden;
+		opacity: 0;
+	}
+
+	&__plus-wrapper {
+		position: absolute;
+		bottom: 23px;
+		left: -207px;
+		animation: rotate-plus 30s linear infinite;
+
+		@include media($breakpoint-tablet) {
+			right: -61px;
+			bottom: -5px;
+			left: auto;
+		}
+	}
+
+	&__plus {
+		position: relative;
+		font-size: 439px;
+		color: $color-dark;
+		opacity: 0.5;
+
+		@include media($breakpoint-tablet) {
+			font-size: 247px;
+		}
+	}
+
+	&__text {
+		position: relative;
+		z-index: 2;
+		font-weight: 600;
+
+		@include font(42px, 64px, #b5b5b5);
+
+		@include media($breakpoint-desktop) {
+			font-size: 36px;
+			line-height: 50px;
+		}
+
+		@include media($breakpoint-mobile) {
+			font-size: 20px;
+			line-height: 32px;
+		}
+
+		:deep(span) {
+			color: $color-yellow;
+		}
+	}
+}
+
+@keyframes advanced-nav-dash {
+	0% {
+		stroke-dashoffset: 300;
+	}
+
+	100% {
+		stroke-dashoffset: 0;
+	}
+}
+</style>

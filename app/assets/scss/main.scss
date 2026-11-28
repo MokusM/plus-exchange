@@ -1,0 +1,249 @@
+@mixin montserrat($file, $weight) {
+	@font-face {
+		font-family: "Montserrat";
+		src: url("~/assets/fonts/Montserrat-#{$file}.woff2") format("woff2");
+		font-weight: $weight;
+		font-style: normal;
+		font-display: swap;
+	}
+}
+
+@include montserrat("Light", 300);
+@include montserrat("Regular", 400);
+@include montserrat("Medium", 500);
+@include montserrat("SemiBold", 600);
+@include montserrat("Bold", 700);
+
+@font-face {
+	font-family: "icomoon";
+	src: url("~/assets/fonts/icomoon.woff") format("woff");
+	font-weight: normal;
+	font-style: normal;
+	font-display: block;
+}
+
+$icons: (
+	"close": "\e900",
+	"arr": "\e901",
+	"arr-right": "\e902",
+	"check": "\e903",
+	"copy": "\e904",
+	"inf": "\e905",
+	"lock-time": "\e906",
+	"night": "\e907",
+	"plus": "\e908",
+	"sun": "\e909",
+);
+
+[class^="icon-"],
+[class*=" icon-"] {
+	font-family: "icomoon" !important;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	line-height: 1;
+	speak: never;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+@each $name, $code in $icons {
+	.icon-#{$name}::before {
+		content: $code;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+h1,
+h2,
+p,
+a,
+img,
+i,
+ul,
+li,
+form,
+label,
+header,
+footer,
+main,
+section {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+}
+
+html {
+	height: 100%;
+	-webkit-text-size-adjust: none;
+}
+
+body {
+	position: relative;
+	height: 100%;
+	background-color: $color-background;
+	font-family: $font-family;
+	font-size: 13px;
+	line-height: 1;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+#__nuxt {
+	height: 100%;
+}
+
+ul {
+	list-style: none;
+}
+
+a {
+	color: $color-white;
+	text-decoration: none;
+	outline: none;
+	transition: $transition;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+button {
+	padding: 0;
+	border: none;
+	outline: none;
+	background: none;
+	font: inherit;
+	color: inherit;
+	text-align: inherit;
+	cursor: pointer;
+	appearance: none;
+	transition: $transition;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid $color-yellow;
+	outline-offset: 2px;
+}
+
+input,
+textarea {
+	border-radius: 0;
+	outline: none;
+	font-family: $font-family;
+	color: #333;
+	appearance: none;
+}
+
+.page {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: $min-width;
+	min-height: 100%;
+	overflow: hidden;
+
+	&__content {
+		flex-grow: 1;
+		width: 100%;
+	}
+}
+
+.wrapper {
+	position: relative;
+	min-width: $min-width;
+	max-width: $max-width;
+	margin: 0 auto;
+	padding: 0 40px;
+
+	@include media($breakpoint-mobile) {
+		padding: 0 20px;
+	}
+}
+
+.button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 98px;
+	border-radius: 4px;
+	font-family: $font-family;
+	font-weight: bold;
+	font-size: 28px;
+	line-height: 34px;
+
+	@include media($breakpoint-mobile) {
+		height: 87px;
+		font-size: 24px;
+		line-height: 40px;
+	}
+
+	&--yellow {
+		background: $color-yellow;
+		color: $color-black;
+		transition: all 0.3s;
+
+		&:hover {
+			box-shadow: 0px 6px 12px rgba(255, 206, 0, 0.5);
+		}
+	}
+
+	&--dark {
+		background: $color-dark;
+		color: $color-yellow;
+
+		&:hover {
+			background: $color-dark-light;
+		}
+	}
+}
+
+.step-title {
+	font-weight: 600;
+
+	@include font(18px, 22px, $color-white);
+
+	&--large {
+		font-size: 24px;
+		line-height: 29px;
+
+		@include media($breakpoint-mobile) {
+			font-size: 18px;
+			line-height: 22px;
+		}
+	}
+}
+
+.hide-mobile {
+	@include media($breakpoint-mobile) {
+		display: none !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+@keyframes rotate-plus {
+	100% {
+		transform: rotate(360deg);
+	}
+}

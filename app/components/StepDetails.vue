@@ -1,0 +1,214 @@
+<script setup>
+import BoxField from '~/components/BoxField.vue';
+import ExchangeFilter from '~/components/ExchangeFilter.vue';
+import { details } from '~/constants/steps';
+import { useExchange } from '~/composables/useExchange';
+
+const { state } = useExchange();
+</script>
+
+<template>
+	<div class="step-details">
+		<div class="step-title">{{ details.title }}</div>
+		<p class="step-details__description">{{ details.description }}</p>
+		<form class="exchange-form" @submit.prevent="navigateTo('/exchange/deposit')">
+			<ExchangeFilter wide />
+			<BoxField
+				v-model="state.address"
+				class="exchange-form__field"
+				name="address"
+				required
+				:label="details.address.label"
+				:placeholder="details.address.placeholder"
+			/>
+			<BoxField
+				v-model="state.identifier"
+				class="exchange-form__field"
+				name="identifier"
+				:label="details.identifier.label"
+				:placeholder="details.identifier.placeholder"
+			/>
+			<ul class="check-list">
+				<li v-for="(check, index) in details.checks" :key="`check-list-item-${index}`" class="check-list__item">
+					<label class="check-list__label">
+						<input v-model="state.checks[index]" class="check-list__input" type="checkbox" :required="check.required" />
+						<span class="check-list__icon"><i class="icon-check"></i></span>
+						<span class="check-list__text">{{ check.title }}</span>
+					</label>
+				</li>
+			</ul>
+			<BoxField
+				v-model="state.email"
+				class="exchange-form__field"
+				name="email"
+				type="email"
+				:required="state.checks[2]"
+				:label="details.email.label"
+				:placeholder="details.email.placeholder"
+			/>
+			<div class="exchange-form__buttons">
+				<div class="exchange-form__info">
+					<i class="exchange-form__info-icon icon-inf"></i>
+					{{ details.info }}
+				</div>
+				<button type="submit" class="button button--yellow exchange-form__submit">
+					{{ details.submit }}
+					<i class="exchange-form__submit-icon icon-arr-right"></i>
+				</button>
+			</div>
+		</form>
+	</div>
+</template>
+
+<style scoped lang="scss">
+.step-details {
+	&__description {
+		padding: 23px 0 47px;
+		font-weight: 500;
+
+		@include font(14px, 17px, $color-white);
+
+		@include media($breakpoint-mobile) {
+			padding: 10px 0 19px;
+			opacity: 0.6;
+		}
+	}
+}
+
+.exchange-form {
+	&__field {
+		margin-bottom: 26px;
+
+		@include media($breakpoint-mobile) {
+			margin-bottom: 17px;
+		}
+	}
+
+	&__buttons {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+
+		@include media($breakpoint-mobile) {
+			flex-direction: column-reverse;
+		}
+	}
+
+	&__info {
+		display: flex;
+		align-items: flex-start;
+		padding-right: 35px;
+		font-weight: 500;
+
+		@include font(13px, 16px, rgba(255, 255, 255, 0.5));
+
+		@include media($breakpoint-tablet) {
+			padding-right: 10px;
+		}
+	}
+
+	&__info-icon {
+		position: relative;
+		top: -4px;
+		display: inline-block;
+		margin-right: 7px;
+		font-size: 22px;
+		vertical-align: middle;
+		color: #333438;
+	}
+
+	&__submit {
+		width: 265px;
+
+		@include media($breakpoint-mobile) {
+			width: 100%;
+			margin-bottom: 34px;
+		}
+	}
+
+	&__submit-icon {
+		margin-left: 15px;
+		font-size: 14px;
+	}
+}
+
+.check-list {
+	display: flex;
+	flex-wrap: wrap;
+	padding: 20px 10px 49px;
+
+	@include media($breakpoint-mobile) {
+		margin-bottom: 16px;
+		padding: 0;
+	}
+
+	&__item {
+		width: 50%;
+		margin-bottom: 45px;
+
+		@include media($breakpoint-mobile) {
+			width: 100%;
+			margin-bottom: 22px;
+		}
+
+		&:last-child {
+			margin-bottom: 0px;
+		}
+	}
+
+	&__label {
+		position: relative;
+		display: flex;
+		align-items: flex-start;
+		cursor: pointer;
+	}
+
+	&__input {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 22px;
+		height: 22px;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	&__icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		margin-right: 10px;
+		border-radius: 4px;
+		background: $color-dark;
+
+		.icon-check {
+			opacity: 0;
+		}
+	}
+
+	&__input:checked ~ .check-list__icon {
+		background: $color-yellow;
+
+		.icon-check {
+			opacity: 1;
+		}
+	}
+
+	&__input:focus-visible ~ .check-list__icon {
+		outline: 2px solid $color-yellow;
+		outline-offset: 2px;
+	}
+
+	&__text {
+		flex: 1;
+		padding-top: 3px;
+		font-weight: 500;
+		opacity: 0.5;
+
+		@include font(13px, 16px, $color-white);
+	}
+}
+</style>
