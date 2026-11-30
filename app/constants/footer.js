@@ -1,14 +1,14 @@
 export const footer = {
 	uk: {
-		copyright: 'Авторські права © 2017-2021 PLUS. Усі права захищено.',
+		copyright: 'Демо: ремастер власного інтерфейсу 2021 року, курси й дані вигадані',
 		links: ['Політика конфіденційності', 'Правила користування'],
 	},
 	en: {
-		copyright: 'Copyright © 2017-2021 PLUS. All rights reserved.',
+		copyright: 'Demo: a remaster of my own 2021 interface, rates and data are fictional',
 		links: ['Privacy policy', 'Terms of use'],
 	},
 	pl: {
-		copyright: 'Prawa autorskie © 2017-2021 PLUS. Wszelkie prawa zastrzeżone.',
+		copyright: 'Demo: remaster mojego interfejsu z 2021 roku, kursy i dane są fikcyjne',
 		links: ['Polityka prywatności', 'Regulamin serwisu'],
 	},
 };

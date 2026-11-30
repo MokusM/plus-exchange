@@ -16,7 +16,10 @@ export default defineNuxtConfig({
 		head: {
 			htmlAttrs: { lang: 'uk' },
 			title: 'PLUS',
-			meta: [{ name: 'format-detection', content: 'telephone=no' }],
+			meta: [
+				{ name: 'format-detection', content: 'telephone=no' },
+				{ name: 'robots', content: 'noindex, nofollow' },
+			],
 		},
 	},
 	vite: {
