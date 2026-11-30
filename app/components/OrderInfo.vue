@@ -1,5 +1,6 @@
 <script setup>
-import { order } from '~/constants/order';
+import { order, orderLabels } from '~/constants/order';
+import { useLanguage } from '~/composables/useLanguage';
 
 defineProps({
 	title: { type: String, required: true },
@@ -8,13 +9,15 @@ defineProps({
 	id: { type: String, default: '' },
 	time: { type: String, default: '' },
 });
+
+const labels = useLanguage().localize(orderLabels);
 </script>
 
 <template>
 	<div class="order-info">
 		<div v-if="id" class="order-info__header">
 			<div class="order-info__title">{{ title }}</div>
-			<div class="order-info__id">{{ order.idLabel }} <span>{{ id }}</span></div>
+			<div class="order-info__id">{{ labels.id }} <span>{{ id }}</span></div>
 		</div>
 		<div v-else class="order-info__title">{{ title }}</div>
 		<div v-if="time" class="order-info__time">

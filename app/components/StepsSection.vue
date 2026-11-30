@@ -141,7 +141,7 @@ useParallax(() => [[title.value, 105]]);
 			padding-left: 0;
 		}
 
-		&:last-child {
+		&:not(:first-child) {
 			padding-left: 20px;
 
 			&::before {

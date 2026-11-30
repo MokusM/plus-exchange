@@ -3,13 +3,15 @@ import { computed } from 'vue';
 import { renderSVG } from 'uqr';
 import { useClipboard } from '@vueuse/core';
 import OrderInfo from '~/components/OrderInfo.vue';
-import { deposit as depositTexts, depositStatic } from '~/constants/steps';
-import { order } from '~/constants/order';
+import { deposit as depositTexts } from '~/constants/steps';
+import { order, orderLabels } from '~/constants/order';
 import { useExchange } from '~/composables/useExchange';
 import { useLanguage } from '~/composables/useLanguage';
 
 const { state, from, to, giveAmount, rate } = useExchange();
-const deposit = useLanguage().localize(depositTexts);
+const { localize } = useLanguage();
+const deposit = localize(depositTexts);
+const labels = localize(orderLabels);
 const qr = renderSVG(order.depositAddress, { border: 2 });
 
 const items = computed(() => [
@@ -47,12 +49,12 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 				<span class="deposit-address__value">{{ order.depositAddress }}</span>
 			</div>
 			<button type="button" class="deposit-address__copy" @click="copy(order.depositAddress)">
-				{{ copied && copiedText === order.depositAddress ? depositStatic.copied : depositStatic.copy }}
+				{{ copied && copiedText === order.depositAddress ? deposit.copied : deposit.copy }}
 				<i class="deposit-address__copy-icon icon-copy"></i>
 			</button>
-			<div class="deposit-address__rate"><i class="deposit-address__rate-icon icon-lock-time"></i> <span>{{ depositStatic.rateLock }}</span></div>
+			<div class="deposit-address__rate"><i class="deposit-address__rate-icon icon-lock-time"></i> <span>{{ deposit.rateLock }}</span></div>
 			<br />
-			<div class="deposit-address__id">{{ order.idLabel }} {{ order.id }}</div>
+			<div class="deposit-address__id">{{ labels.id }} {{ order.id }}</div>
 			<div class="deposit-address__qr" v-html="qr"></div>
 		</div>
 		<OrderInfo :title="deposit.infoTitle" :items="items" :rate="rate" />

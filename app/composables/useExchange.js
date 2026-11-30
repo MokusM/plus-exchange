@@ -1,6 +1,7 @@
 import { computed } from 'vue';
 import { useStorage, createSharedComposable } from '@vueuse/core';
-import { currencies, exchange } from '~/constants/currencies';
+import { currencies, exchange, exchangeText } from '~/constants/currencies';
+import { useLanguage } from '~/composables/useLanguage';
 
 const findCurrency = (code) => currencies.find((currency) => currency.code === code) || currencies[0];
 
@@ -29,6 +30,7 @@ const defaults = () => ({
 
 export const useExchange = createSharedComposable(() => {
 	const state = useStorage('plus-exchange', defaults(), undefined, { mergeDefaults: true, initOnMounted: true });
+	const texts = useLanguage().localize(exchangeText);
 
 	const from = computed(() => findCurrency(state.value.from));
 	const to = computed(() => findCurrency(state.value.to));
@@ -37,7 +39,7 @@ export const useExchange = createSharedComposable(() => {
 	const rate = computed(() => {
 		const value = Number((to.value.rate / from.value.rate).toFixed(8));
 
-		return `${exchange.rateLabel} 1 ${from.value.code} = ${value} ${to.value.code}`;
+		return `${texts.value.rateLabel} 1 ${from.value.code} = ${value} ${to.value.code}`;
 	});
 
 	const setGive = (value) => {

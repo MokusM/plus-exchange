@@ -93,6 +93,9 @@ export const deposit = {
 		receiveTitle: 'Ви отримуєте',
 		depositTitle: 'Депозит',
 		note: 'Більше нічого робити не потрібно: після підтвердження платежу сторінка оновиться автоматично',
+		copy: 'Копіювати',
+		copied: 'Скопійовано',
+		rateLock: 'Курс зафіксовано на 30 хвилин',
 	},
 	en: {
 		title: '2. Sending',
@@ -103,6 +106,9 @@ export const deposit = {
 		receiveTitle: 'You receive',
 		depositTitle: 'Deposit',
 		note: 'There is nothing else to do: the page will update automatically once the payment is confirmed',
+		copy: 'Copy',
+		copied: 'Copied',
+		rateLock: 'The rate is fixed for 30 minutes',
 	},
 	pl: {
 		title: '2. Wysyłamy',
@@ -113,13 +119,10 @@ export const deposit = {
 		receiveTitle: 'Otrzymujesz',
 		depositTitle: 'Depozyt',
 		note: 'Nie musisz nic więcej robić: po potwierdzeniu płatności strona odświeży się automatycznie',
+		copy: 'Kopiuj',
+		copied: 'Skopiowano',
+		rateLock: 'Kurs jest stały przez 30 minut',
 	},
-};
-
-export const depositStatic = {
-	copy: 'Copy',
-	copied: 'Copied',
-	rateLock: 'The rate is fixed for 30 minutes',
 };
 
 export const done = {
