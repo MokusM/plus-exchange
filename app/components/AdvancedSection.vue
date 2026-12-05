@@ -17,7 +17,7 @@ useParallax(() => [
 
 onMounted(() => {
 	timer = setInterval(() => {
-		active.value = (active.value + 1) % advantages.items.length;
+		active.value = (active.value + 1) % advantages.value.items.length;
 	}, 5000);
 });
 
