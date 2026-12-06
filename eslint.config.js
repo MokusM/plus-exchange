@@ -11,6 +11,7 @@ export default [
 			globals: {
 				...globals.browser,
 				...globals.node,
+				clearError: 'readonly',
 				defineNuxtConfig: 'readonly',
 				navigateTo: 'readonly',
 				useHead: 'readonly',
