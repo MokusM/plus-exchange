@@ -1,5 +1,5 @@
 <script setup>
-import { ref, nextTick } from 'vue';
+import { ref, nextTick, useId } from 'vue';
 import { onClickOutside } from '@vueuse/core';
 import { currencies } from '~/constants/currencies';
 
@@ -8,7 +8,10 @@ defineProps({
 });
 
 const model = defineModel({ type: Object, required: true });
+const listId = `${useId()}-list`;
 const root = ref(null);
+const toggleButton = ref(null);
+const options = ref([]);
 const isOpen = ref(false);
 const isDropup = ref(false);
 const maxHeight = ref(0);
@@ -32,7 +35,7 @@ const toggle = () => {
 
 const close = () => {
 	isOpen.value = false;
-	root.value.querySelector('.currency-select__toggle').focus();
+	toggleButton.value.focus();
 };
 
 const select = (currency) => {
@@ -40,18 +43,37 @@ const select = (currency) => {
 	close();
 };
 
-const moveFocus = async (step) => {
+const focusOption = async (index) => {
 	if (!isOpen.value) {
 		open();
 		await nextTick();
 	}
 
-	const options = [...root.value.querySelectorAll('.currency-select__option')];
-	const index = options.indexOf(document.activeElement);
-	const current = index === -1 ? currencies.findIndex((currency) => currency.code === model.value.code) : index;
-	const next = options[current + step] || options[step > 0 ? 0 : options.length - 1];
+	options.value[Math.min(Math.max(index, 0), currencies.length - 1)].focus();
+};
 
-	next.focus();
+const onKeydown = (event) => {
+	const current = options.value.indexOf(document.activeElement);
+	const selected = currencies.findIndex((currency) => currency.code === model.value.code);
+	const targets = {
+		ArrowDown: current === -1 ? selected : current + 1,
+		ArrowUp: current === -1 ? selected : current - 1,
+		Home: 0,
+		End: currencies.length - 1,
+	};
+
+	if (event.key in targets) {
+		event.preventDefault();
+		focusOption(targets[event.key]);
+	} else if (event.key === 'Escape' && isOpen.value) {
+		event.preventDefault();
+		close();
+	} else if (current !== -1 && (event.key === 'Enter' || event.key === ' ')) {
+		event.preventDefault();
+		select(currencies[current]);
+	} else if (event.key === 'Tab') {
+		isOpen.value = false;
+	}
 };
 
 onClickOutside(root, () => {
@@ -64,11 +86,18 @@ onClickOutside(root, () => {
 		ref="root"
 		class="currency-select"
 		:class="{ 'currency-select--open': isOpen, 'currency-select--dropup': isDropup }"
-		@keydown.esc="close"
-		@keydown.down.prevent="moveFocus(1)"
-		@keydown.up.prevent="moveFocus(-1)"
+		@keydown="onKeydown"
 	>
-		<button type="button" class="currency-select__toggle" :aria-label="label" :aria-expanded="isOpen" @click="toggle">
+		<button
+			ref="toggleButton"
+			type="button"
+			class="currency-select__toggle"
+			aria-haspopup="listbox"
+			:aria-label="`${label}: ${model.code}`"
+			:aria-expanded="isOpen"
+			:aria-controls="listId"
+			@click="toggle"
+		>
 			<span class="currency-select__value">
 				<span class="currency-select__icon">
 					<img class="currency-select__icon-image" :src="model.icon" alt="" />
@@ -78,19 +107,22 @@ onClickOutside(root, () => {
 			<span class="currency-select__caret"></span>
 		</button>
 		<div v-show="isOpen" class="currency-select__menu">
-			<ul class="currency-select__list" :style="{ maxHeight: `${maxHeight}px` }">
+			<ul :id="listId" class="currency-select__list" role="listbox" :aria-label="label" :style="{ maxHeight: `${maxHeight}px` }">
 				<li
 					v-for="(currency, index) in currencies"
 					:key="`currency-select-item-${index}`"
-					class="currency-select__item"
-					:class="{ 'currency-select__item--active': currency.code === model.code }"
+					ref="options"
+					class="currency-select__option"
+					:class="{ 'currency-select__option--active': currency.code === model.code }"
+					role="option"
+					tabindex="-1"
+					:aria-selected="currency.code === model.code"
+					@click="select(currency)"
 				>
-					<button type="button" class="currency-select__option" @click="select(currency)">
-						<span class="currency-select__icon">
-							<img class="currency-select__icon-image" :src="currency.icon" alt="" />
-						</span>
-						{{ currency.code }}
-					</button>
+					<span class="currency-select__icon">
+						<img class="currency-select__icon-image" :src="currency.icon" alt="" />
+					</span>
+					{{ currency.code }}
 				</li>
 			</ul>
 		</div>
@@ -209,20 +241,21 @@ onClickOutside(root, () => {
 		height: 78px;
 		padding: 3px 20px;
 		font-weight: normal;
+		outline: none;
 		white-space: nowrap;
+		cursor: pointer;
+		transition: $transition;
 
 		@include font(18px, 22px, $color-white);
 
-		&:hover {
+		&:hover,
+		&--active {
 			background: $color-dark-light;
 		}
-	}
 
-	&__item {
-		&--active {
-			.currency-select__option {
-				background: $color-dark-light;
-			}
+		&:focus-visible {
+			outline: 2px solid $color-yellow;
+			outline-offset: -2px;
 		}
 	}
 
