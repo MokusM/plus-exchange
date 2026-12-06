@@ -11,6 +11,7 @@ export const support = {
 		],
 		submit: 'Надіслати',
 		note: 'Повідомлення буде надіслано на пошту:',
+		sent: 'Дякуємо, повідомлення прийнято. Це демо, тож лист нікуди не піде; у справжньому сервісі відповідь прийшла б на вказану пошту.',
 	},
 	en: {
 		title: 'Support',
@@ -22,6 +23,7 @@ export const support = {
 		],
 		submit: 'Send',
 		note: 'The message will be sent to:',
+		sent: 'Thank you, your message has been received. This is a demo, so no email is actually sent; a real service would reply to the address you entered.',
 	},
 	pl: {
 		title: 'Pomoc',
@@ -33,5 +35,6 @@ export const support = {
 		],
 		submit: 'Wyślij',
 		note: 'Wiadomość zostanie wysłana na adres:',
+		sent: 'Dziękujemy, wiadomość została przyjęta. To wersja demo, więc e-mail nigdzie nie trafi; prawdziwy serwis odpowiedziałby na podany adres.',
 	},
 };

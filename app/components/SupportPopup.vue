@@ -1,5 +1,6 @@
 <script setup>
-import { reactive } from 'vue';
+import { reactive, ref, watch, nextTick } from 'vue';
+import { useScrollLock } from '@vueuse/core';
 import BoxField from '~/components/BoxField.vue';
 import { support as supportTexts, supportEmail } from '~/constants/support';
 import { useLanguage } from '~/composables/useLanguage';
@@ -7,43 +8,85 @@ import { useLanguage } from '~/composables/useLanguage';
 const support = useLanguage().localize(supportTexts);
 const isOpen = defineModel({ type: Boolean, default: false });
 const form = reactive({ name: '', email: '', message: '' });
+const isSent = ref(false);
+const dialog = ref(null);
+const message = ref(null);
+const isLocked = useScrollLock(import.meta.client ? document.body : null);
+let opener = null;
+
+const focusable = () => [...dialog.value.querySelectorAll('a[href], button, input, textarea')].filter((element) => element.offsetParent);
 
 const close = () => {
 	isOpen.value = false;
 };
 
-const submit = () => {
+const submit = async () => {
 	form.name = '';
 	form.email = '';
 	form.message = '';
-	close();
+	isSent.value = true;
+	await nextTick();
+	message.value.focus();
 };
+
+const trapFocus = (event) => {
+	const elements = focusable();
+	const first = elements[0];
+	const last = elements[elements.length - 1];
+
+	if (event.shiftKey && (document.activeElement === first || !dialog.value.contains(document.activeElement))) {
+		event.preventDefault();
+		last.focus();
+	} else if (!event.shiftKey && document.activeElement === last) {
+		event.preventDefault();
+		first.focus();
+	}
+};
+
+watch(isOpen, async (value) => {
+	isLocked.value = value;
+
+	if (value) {
+		opener = document.activeElement;
+		isSent.value = false;
+		await nextTick();
+		dialog.value.querySelector('input').focus();
+	} else {
+		opener?.focus();
+	}
+});
 </script>
 
 <template>
 	<Transition name="support-popup">
-		<div v-if="isOpen" class="support-popup" @click.self="close" @keydown.esc="close">
-			<div class="support-popup__window">
+		<div v-if="isOpen" class="support-popup" @click.self="close" @keydown.esc="close" @keydown.tab="trapFocus">
+			<div ref="dialog" class="support-popup__window" role="dialog" aria-modal="true" aria-labelledby="support-popup-title">
 				<button type="button" class="support-popup__close icon-close" :aria-label="support.closeLabel" @click="close"></button>
-				<div class="support-popup__title">{{ support.title }}</div>
-				<form class="support-popup__form" @submit.prevent="submit">
-					<BoxField
-						v-for="(field, index) in support.fields"
-						:key="`support-popup-field-${index}`"
-						v-model="form[field.name]"
-						class="support-popup__field"
-						:name="`support-${field.name}`"
-						:label="field.label"
-						:type="field.type"
-						:placeholder="field.placeholder"
-						:required="field.required"
-						:textarea="field.textarea"
-					/>
-					<button type="submit" class="button button--yellow support-popup__submit">{{ support.submit }}</button>
-				</form>
-				<div class="support-popup__note">
-					{{ support.note }} <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a>
-				</div>
+				<h2 id="support-popup-title" class="support-popup__title">{{ support.title }}</h2>
+				<template v-if="isSent">
+					<p ref="message" class="support-popup__text" tabindex="-1">{{ support.sent }}</p>
+					<button type="button" class="button button--yellow support-popup__submit" @click="close">{{ support.closeLabel }}</button>
+				</template>
+				<template v-else>
+					<form class="support-popup__form" @submit.prevent="submit">
+						<BoxField
+							v-for="(field, index) in support.fields"
+							:key="`support-popup-field-${index}`"
+							v-model="form[field.name]"
+							class="support-popup__field"
+							:name="`support-${field.name}`"
+							:label="field.label"
+							:type="field.type"
+							:placeholder="field.placeholder"
+							:required="field.required"
+							:textarea="field.textarea"
+						/>
+						<button type="submit" class="button button--yellow support-popup__submit">{{ support.submit }}</button>
+					</form>
+					<div class="support-popup__note">
+						{{ support.note }} <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a>
+					</div>
+				</template>
 			</div>
 		</div>
 	</Transition>
@@ -100,6 +143,14 @@ const submit = () => {
 			font-size: 24px;
 			line-height: 29px;
 		}
+	}
+
+	&__text {
+		margin-bottom: 35px;
+		outline: none;
+		font-weight: 400;
+
+		@include font(18px, 28px, $color-white);
 	}
 
 	&__field {
