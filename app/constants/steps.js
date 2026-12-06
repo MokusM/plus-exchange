@@ -11,7 +11,7 @@ export const steps = {
 			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Обмін' }],
 			done: [{ title: 'PLUS', to: '/' }, { title: 'Обмін', to: '/exchange' }, { title: 'Виконано' }],
 		},
-		pageTitles: { home: 'Головна', details: 'Обмін', deposit: 'Очікування депозиту', done: 'Обмін виконано' },
+		pageTitles: { home: 'Обмін криптовалют', details: 'Обмін', deposit: 'Очікування депозиту', done: 'Обмін виконано' },
 		description: 'PLUS — обмін криптовалют без реєстрації за фіксованим курсом. Демонстраційна версія інтерфейсу.',
 	},
 	en: {
@@ -22,7 +22,7 @@ export const steps = {
 			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Exchange' }],
 			done: [{ title: 'PLUS', to: '/' }, { title: 'Exchange', to: '/exchange' }, { title: 'Completed' }],
 		},
-		pageTitles: { home: 'Home', details: 'Exchange', deposit: 'Awaiting deposit', done: 'Exchange completed' },
+		pageTitles: { home: 'Crypto exchange', details: 'Exchange', deposit: 'Awaiting deposit', done: 'Exchange completed' },
 		description: 'PLUS is a no-registration crypto exchange with a fixed rate. Interface demo.',
 	},
 	pl: {
@@ -33,7 +33,7 @@ export const steps = {
 			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Wymiana' }],
 			done: [{ title: 'PLUS', to: '/' }, { title: 'Wymiana', to: '/exchange' }, { title: 'Wykonano' }],
 		},
-		pageTitles: { home: 'Strona główna', details: 'Wymiana', deposit: 'Oczekiwanie na depozyt', done: 'Wymiana wykonana' },
+		pageTitles: { home: 'Wymiana kryptowalut', details: 'Wymiana', deposit: 'Oczekiwanie na depozyt', done: 'Wymiana wykonana' },
 		description: 'PLUS to wymiana kryptowalut bez rejestracji po stałym kursie. Wersja demonstracyjna interfejsu.',
 	},
 };

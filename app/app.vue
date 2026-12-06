@@ -7,6 +7,7 @@ const { language, localize } = useLanguage();
 const text = localize(steps);
 
 useHead({
+	titleTemplate: (title) => (title && title !== 'PLUS' ? `PLUS — ${title}` : 'PLUS'),
 	htmlAttrs: { lang: () => language.value.code },
 	meta: [{ name: 'description', content: () => text.value.description }],
 	link: [{ rel: 'icon', type: 'image/svg+xml', href: `${app.baseURL}favicon.svg` }],
