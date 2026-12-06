@@ -78,6 +78,8 @@ $icons: (
 	--color-success-background: #252824;
 	--color-note-background: #282824;
 	--color-overlay: rgba(0, 0, 0, 0.9);
+	--opacity-muted: 0.45;
+	--opacity-half: 0.5;
 
 	color-scheme: dark;
 }
@@ -93,8 +95,8 @@ $icons: (
 	--color-text: #101012;
 	--color-text-soft: #55565b;
 	--color-text-dim: #707176;
-	--color-text-half: rgba(16, 16, 18, 0.55);
-	--color-accent-text: #a07c00;
+	--color-text-half: rgba(16, 16, 18, 0.6);
+	--color-accent-text: #826400;
 	--color-gray: #6b6b6b;
 	--color-icon-dim: #b3b3ad;
 	--color-border: #d2d2cb;
@@ -102,10 +104,12 @@ $icons: (
 	--color-faq-line: #c9c9c2;
 	--color-footer-line: rgba(16, 16, 18, 0.15);
 	--color-ring: #ecdca0;
-	--color-success-text: #3f8a1f;
+	--color-success-text: #37791b;
 	--color-success-background: #e6f1de;
 	--color-note-background: #fbf3d2;
 	--color-overlay: rgba(242, 242, 238, 0.92);
+	--opacity-muted: 0.6;
+	--opacity-half: 0.6;
 
 	color-scheme: light;
 }

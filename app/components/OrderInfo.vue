@@ -126,7 +126,7 @@ const labels = useLanguage().localize(orderLabels);
 		margin-bottom: 16px;
 		font-weight: 600;
 		letter-spacing: 0.02em;
-		opacity: 0.5;
+		opacity: var(--opacity-half);
 
 		@include font(16px, 20px, $color-white);
 	}

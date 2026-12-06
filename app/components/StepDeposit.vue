@@ -151,7 +151,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		margin-bottom: 24px;
 		padding-right: 140px;
 		font-weight: 500;
-		opacity: 0.5;
+		opacity: var(--opacity-half);
 
 		@include font(18px, 22px, $color-white);
 

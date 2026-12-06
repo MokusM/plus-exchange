@@ -116,7 +116,7 @@ watchEffect(() => {
 		display: block;
 		padding: 16px 29px 0px;
 		font-weight: 500;
-		opacity: 0.5;
+		opacity: var(--opacity-half);
 
 		@include font(18px, 22px, $color-white);
 

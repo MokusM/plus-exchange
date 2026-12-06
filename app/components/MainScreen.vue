@@ -132,7 +132,7 @@ useParallax(() => [
 		padding: 0 30px;
 		border-right: 1px solid var(--color-line);
 		font-weight: 500;
-		opacity: 0.5;
+		opacity: var(--opacity-half);
 
 		@include font(14px, 17px, $color-white);
 

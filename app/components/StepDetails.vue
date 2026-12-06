@@ -208,7 +208,7 @@ const details = useLanguage().localize(detailsTexts);
 		flex: 1;
 		padding-top: 3px;
 		font-weight: 500;
-		opacity: 0.5;
+		opacity: var(--opacity-half);
 
 		@include font(13px, 16px, $color-white);
 	}

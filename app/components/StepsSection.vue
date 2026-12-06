@@ -188,7 +188,7 @@ useParallax(() => [[title.value, 105]]);
 
 	&__link {
 		font-weight: 600;
-		opacity: 0.3;
+		opacity: var(--opacity-muted);
 		transition: $transition;
 
 		@include font(14px, 17px, $color-white);

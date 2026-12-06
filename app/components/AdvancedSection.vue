@@ -173,7 +173,7 @@ onBeforeUnmount(() => clearInterval(timer));
 		padding: 5px 11px;
 		font-weight: 500;
 		text-transform: uppercase;
-		opacity: 0.5;
+		opacity: var(--opacity-half);
 
 		@include font(24px, 29px, $color-white);
 
