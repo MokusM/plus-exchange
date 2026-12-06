@@ -62,6 +62,12 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 			<div class="check-info__icon"><i class="icon-check"></i></div>
 			<div class="check-info__text">{{ deposit.note }}</div>
 		</div>
+		<div class="step-deposit__buttons">
+			<NuxtLink to="/exchange/done" class="button button--yellow step-deposit__next">
+				{{ deposit.next }}
+				<i class="step-deposit__next-icon icon-arr-right"></i>
+			</NuxtLink>
+		</div>
 	</div>
 </template>
 
@@ -88,6 +94,28 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 			background: $color-yellow;
 			color: $color-ink;
 		}
+	}
+
+	&__buttons {
+		display: flex;
+		justify-content: flex-end;
+		margin-top: 30px;
+	}
+
+	&__next {
+		width: auto;
+		min-width: 265px;
+		padding: 0 40px;
+
+		@include media($breakpoint-mobile) {
+			width: 100%;
+			padding: 0 20px;
+		}
+	}
+
+	&__next-icon {
+		margin-left: 15px;
+		font-size: 14px;
 	}
 
 	&__description {

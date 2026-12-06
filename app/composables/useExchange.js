@@ -43,8 +43,11 @@ export const useExchange = createSharedComposable(() => {
 
 	const from = computed(() => findCurrency(state.value.from));
 	const to = computed(() => findCurrency(state.value.to));
-	const giveAmount = computed(() => `${formatNumber(toNumber(state.value.give) || 0)} ${from.value.code}`);
-	const receiveAmount = computed(() => `${formatNumber(toNumber(state.value.receive) || 0)} ${to.value.code}`);
+	const hasAmount = computed(() => toNumber(state.value.give) > 0);
+	const give = computed(() => (hasAmount.value ? state.value.give : exchange.defaultGive));
+	const receive = computed(() => (hasAmount.value ? state.value.receive : convert(exchange.defaultGive, from.value, to.value)));
+	const giveAmount = computed(() => `${formatNumber(toNumber(give.value))} ${from.value.code}`);
+	const receiveAmount = computed(() => `${formatNumber(toNumber(receive.value))} ${to.value.code}`);
 	const rate = computed(() => {
 		const value = formatNumber(to.value.rate / from.value.rate);
 
