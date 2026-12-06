@@ -7,6 +7,15 @@ const findCurrency = (code) => currencies.find((currency) => currency.code === c
 
 const toNumber = (value) => Number(String(value).replace(',', '.'));
 
+const numberFormat = new Intl.NumberFormat('en-US', {
+	useGrouping: false,
+	maximumFractionDigits: 8,
+	maximumSignificantDigits: 4,
+	roundingPriority: 'morePrecision',
+});
+
+const formatNumber = (value) => (Number.isFinite(value) ? numberFormat.format(value) : '');
+
 const convert = (value, from, to) => {
 	const amount = toNumber(value);
 
@@ -14,7 +23,7 @@ const convert = (value, from, to) => {
 		return '';
 	}
 
-	return String(Number(((amount * to.rate) / from.rate).toFixed(8)));
+	return formatNumber((amount * to.rate) / from.rate);
 };
 
 const defaults = () => ({
@@ -34,10 +43,10 @@ export const useExchange = createSharedComposable(() => {
 
 	const from = computed(() => findCurrency(state.value.from));
 	const to = computed(() => findCurrency(state.value.to));
-	const giveAmount = computed(() => `${toNumber(state.value.give) || 0} ${from.value.code}`);
-	const receiveAmount = computed(() => `${toNumber(state.value.receive) || 0} ${to.value.code}`);
+	const giveAmount = computed(() => `${formatNumber(toNumber(state.value.give) || 0)} ${from.value.code}`);
+	const receiveAmount = computed(() => `${formatNumber(toNumber(state.value.receive) || 0)} ${to.value.code}`);
 	const rate = computed(() => {
-		const value = Number((to.value.rate / from.value.rate).toFixed(8));
+		const value = formatNumber(to.value.rate / from.value.rate);
 
 		return `${texts.value.rateLabel} 1 ${from.value.code} = ${value} ${to.value.code}`;
 	});
