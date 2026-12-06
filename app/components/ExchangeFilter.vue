@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from 'vue';
 import BoxField from '~/components/BoxField.vue';
 import CurrencySelect from '~/components/CurrencySelect.vue';
 import { exchange, exchangeText } from '~/constants/currencies';
@@ -11,6 +12,9 @@ defineProps({
 
 const { state, from, to, setGive, setReceive, setFrom, setTo, swap } = useExchange();
 const text = useLanguage().localize(exchangeText);
+const amountError = (value) => (Number(String(value).replace(',', '.')) > 0 ? '' : text.value.amountError);
+const giveError = computed(() => amountError(state.value.give));
+const receiveError = computed(() => amountError(state.value.receive));
 </script>
 
 <template>
@@ -21,6 +25,8 @@ const text = useLanguage().localize(exchangeText);
 				:label="text.giveLabel"
 				name="give"
 				required
+				decimal
+				:error="giveError"
 				:model-value="state.give"
 				@update:model-value="setGive"
 			>
@@ -36,6 +42,8 @@ const text = useLanguage().localize(exchangeText);
 				:label="text.receiveLabel"
 				name="receive"
 				required
+				decimal
+				:error="receiveError"
 				:model-value="state.receive"
 				@update:model-value="setReceive"
 			>

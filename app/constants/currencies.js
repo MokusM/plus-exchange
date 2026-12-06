@@ -33,6 +33,7 @@ export const exchangeText = {
 		swapLabel: 'Поміняти валюти місцями',
 		submit: 'Обмін',
 		rateLabel: 'КУРС',
+		amountError: 'Вкажіть суму, більшу за нуль',
 	},
 	en: {
 		giveLabel: 'Send',
@@ -42,6 +43,7 @@ export const exchangeText = {
 		swapLabel: 'Swap currencies',
 		submit: 'Exchange',
 		rateLabel: 'RATE',
+		amountError: 'Enter an amount greater than zero',
 	},
 	pl: {
 		giveLabel: 'Oddaję',
@@ -51,5 +53,6 @@ export const exchangeText = {
 		swapLabel: 'Zamień waluty miejscami',
 		submit: 'Wymiana',
 		rateLabel: 'KURS',
+		amountError: 'Podaj kwotę większą od zera',
 	},
 };
