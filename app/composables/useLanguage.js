@@ -1,4 +1,4 @@
-import { computed, onMounted } from 'vue';
+import { computed, nextTick, onMounted } from 'vue';
 import { useStorage, createSharedComposable } from '@vueuse/core';
 import { languages } from '~/constants/header';
 
@@ -11,8 +11,11 @@ export const useLanguage = createSharedComposable(() => {
 		code.value = value;
 	};
 
-	onMounted(() => {
+	onMounted(async () => {
 		if (languages.some((item) => item.code === route.query.lang)) setLanguage(route.query.lang);
+
+		await nextTick();
+		document.documentElement.classList.remove('language-pending');
 	});
 
 	const localize = (texts) => computed(() => texts[language.value.code]);
