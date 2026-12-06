@@ -33,7 +33,7 @@ const items = computed(() => [
 	<div class="step-done">
 		<div class="step-title step-title--large"><span class="step-done__status"><i class="icon-check"></i></span> {{ done.title }}</div>
 		<div class="step-done__text">{{ done.text }}</div>
-		<OrderInfo :title="done.infoTitle" :items="items" :rate="rate" :id="order.id" :time="done.time" />
+		<OrderInfo :id="order.id" :title="done.infoTitle" :items="items" :rate="rate" :time="done.time" />
 		<div class="step-done__buttons">
 			<NuxtLink to="/" class="button button--yellow step-done__button" @click="finish">{{ done.newExchange }}</NuxtLink>
 			<button type="button" class="button button--dark step-done__button step-done__button--support" @click="isPopupOpen = true">

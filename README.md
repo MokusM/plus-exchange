@@ -65,9 +65,10 @@ LCP на телефоні: 6,2 → 3,4 с. Доступність не 100, бо
 npm install
 npm run dev
 npm run generate
+npm run lint
 ```
 
-`npm run dev` відкриває сайт на http://localhost:5186. `npm run generate` складає статичні файли в `.output/public` під підтеку `/plus-exchange/`; іншу підтеку задає змінна `NUXT_APP_BASE_URL`, наприклад `NUXT_APP_BASE_URL=/exchange/ npm run generate`.
+`npm run dev` відкриває сайт на http://localhost:5186. `npm run generate` складає статичні файли в `.output/public` під підтеку `/plus-exchange/`; іншу підтеку задає змінна `NUXT_APP_BASE_URL`, наприклад `NUXT_APP_BASE_URL=/exchange/ npm run generate`. `npm run lint` перевіряє код ESLint (`eslint.config.js`: рекомендовані правила JavaScript і Vue, відступи табами) і падає навіть на попередженні. `v-html` дозволено: через нього виводяться лише SVG QR-коду й тексти з `app/constants`.
 
 Nuxt 4.5 — остання версія, що працює на Node 24.13 (4.6 і новіші вимагають 24.15+). Vite зафіксовано на 8.3.3 через `overrides`: з Vite 8.4 у проєкті опиняються дві версії rolldown, і серверна збірка Nuxt 4.5 падає.
 
