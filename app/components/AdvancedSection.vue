@@ -1,13 +1,20 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, onBeforeUnmount } from 'vue';
+import { useMounted, usePreferredReducedMotion } from '@vueuse/core';
 import { advantages as advantagesTexts } from '~/constants/advantages';
 import { useLanguage } from '~/composables/useLanguage';
 import { useParallax } from '~/composables/useParallax';
 
 const advantages = useLanguage().localize(advantagesTexts);
+const motion = usePreferredReducedMotion();
+const isMounted = useMounted();
 const title = ref(null);
 const pluses = ref([]);
 const active = ref(1);
+const isStopped = ref(false);
+const isHovered = ref(false);
+const isStill = computed(() => isMounted.value && (isStopped.value || motion.value === 'reduce'));
+const isPlaying = computed(() => isMounted.value && !isStill.value && !isHovered.value);
 let timer = null;
 
 useParallax(() => [
@@ -15,10 +22,19 @@ useParallax(() => [
 	[pluses.value, 85],
 ]);
 
-onMounted(() => {
-	timer = setInterval(() => {
-		active.value = (active.value + 1) % advantages.value.items.length;
-	}, 5000);
+const choose = (index) => {
+	isStopped.value = true;
+	active.value = index;
+};
+
+watch(isPlaying, (value) => {
+	clearInterval(timer);
+
+	if (value) {
+		timer = setInterval(() => {
+			active.value = (active.value + 1) % advantages.value.items.length;
+		}, 5000);
+	}
 });
 
 onBeforeUnmount(() => clearInterval(timer));
@@ -35,15 +51,15 @@ onBeforeUnmount(() => clearInterval(timer));
 			>
 				{{ advantages.title }}
 			</h2>
-			<div class="advanced__tabs">
-				<ul class="advanced-nav">
+			<div class="advanced__tabs" @mouseenter="isHovered = true" @mouseleave="isHovered = false" @focusin="isStopped = true">
+				<ul class="advanced-nav" :class="{ 'advanced-nav--still': isStill, 'advanced-nav--paused': isHovered }">
 					<li
 						v-for="(item, index) in advantages.items"
 						:key="`advanced-nav-item-${index}`"
 						class="advanced-nav__item"
 						:class="{ 'advanced-nav__item--active': index === active }"
 					>
-						<button type="button" class="advanced-nav__link" @click="active = index">
+						<button type="button" class="advanced-nav__link" @click="choose(index)">
 							<svg class="advanced-nav__icon" width="20" height="20" viewBox="0 0 20 20">
 								<circle cx="10" cy="10" r="8" class="advanced-nav__ring" />
 								<circle class="advanced-nav__circle" cx="10" cy="10" r="8" />
@@ -283,6 +299,23 @@ onBeforeUnmount(() => clearInterval(timer));
 
 		.advanced-nav__circle {
 			animation: advanced-nav-dash 24.8s linear infinite;
+		}
+	}
+
+	&--paused {
+		.advanced-nav__circle {
+			animation-play-state: paused;
+		}
+	}
+
+	&--still {
+		.advanced-nav__circle {
+			animation: none;
+			stroke-dashoffset: 0;
+		}
+
+		.advanced-nav__link::after {
+			transition: none;
 		}
 	}
 }

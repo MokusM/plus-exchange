@@ -1,11 +1,13 @@
 <script setup>
 import { ref } from 'vue';
 import gsap from 'gsap';
+import { usePreferredReducedMotion } from '@vueuse/core';
 import { faq as faqTexts } from '~/constants/faq';
 import { useLanguage } from '~/composables/useLanguage';
 import { useParallax } from '~/composables/useParallax';
 
 const faq = useLanguage().localize(faqTexts);
+const motion = usePreferredReducedMotion();
 const title = ref(null);
 const plusFirst = ref(null);
 const plusSecond = ref(null);
@@ -23,7 +25,7 @@ const toggle = (index) => {
 
 	answers.value.forEach((answer, answerIndex) => {
 		gsap.to(answer, {
-			duration: 0.4,
+			duration: motion.value === 'reduce' ? 0 : 0.4,
 			ease: 'sine.inOut',
 			height: answerIndex === active.value ? 'auto' : 0,
 		});
