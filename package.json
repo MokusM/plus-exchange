@@ -7,7 +7,8 @@
 		"dev": "nuxt dev --port 5186",
 		"generate": "nuxt generate",
 		"preview": "nuxt preview --port 5186",
-		"postinstall": "nuxt prepare"
+		"postinstall": "nuxt prepare",
+		"subset-fonts": "node scripts/subset-fonts.mjs"
 	},
 	"overrides": {
 		"vite": "8.3.3"
@@ -21,6 +22,7 @@
 		"vue": "^3.5.46"
 	},
 	"devDependencies": {
-		"sass": "^1.108.2"
+		"sass": "^1.108.2",
+		"subset-font": "^2.10.0"
 	}
 }
