@@ -1,5 +1,5 @@
-import { computed } from 'vue';
-import { useStorage, createSharedComposable } from '@vueuse/core';
+import { ref, computed, watch, onMounted } from 'vue';
+import { createSharedComposable } from '@vueuse/core';
 import { currencies, exchange, exchangeText } from '~/constants/currencies';
 import { useLanguage } from '~/composables/useLanguage';
 
@@ -34,11 +34,38 @@ const defaults = () => ({
 	address: '',
 	identifier: '',
 	email: '',
-	checks: [false, false, false],
+	forget: false,
+	rules: false,
+	sendEmail: false,
 });
 
+const storageKey = 'plus-exchange';
+const keys = Object.keys(defaults());
+
+const readSaved = () => {
+	try {
+		const saved = JSON.parse(sessionStorage.getItem(storageKey) || localStorage.getItem(storageKey) || '{}');
+
+		return Object.fromEntries(Object.entries(saved).filter(([key]) => keys.includes(key)));
+	} catch {
+		return {};
+	}
+};
+
+const save = (value) => {
+	try {
+		const [keep, drop] = value.forget ? [sessionStorage, localStorage] : [localStorage, sessionStorage];
+
+		keep.setItem(storageKey, JSON.stringify(value));
+		drop.removeItem(storageKey);
+	} catch {
+		return;
+	}
+};
+
 export const useExchange = createSharedComposable(() => {
-	const state = useStorage('plus-exchange', defaults(), undefined, { mergeDefaults: true, initOnMounted: true });
+	const state = ref(defaults());
+	let isLoaded = false;
 	const texts = useLanguage().localize(exchangeText);
 
 	const from = computed(() => findCurrency(state.value.from));
@@ -91,14 +118,23 @@ export const useExchange = createSharedComposable(() => {
 	};
 
 	const finish = () => {
-		if (state.value.checks[0]) {
+		if (state.value.forget) {
 			state.value = defaults();
 		}
 	};
 
-	const reset = () => {
-		state.value = defaults();
-	};
+	watch(
+		state,
+		(value) => {
+			if (isLoaded) save(value);
+		},
+		{ deep: true },
+	);
 
-	return { state, from, to, giveAmount, receiveAmount, rate, setGive, setReceive, setFrom, setTo, swap, finish, reset };
+	onMounted(() => {
+		state.value = { ...defaults(), ...readSaved() };
+		isLoaded = true;
+	});
+
+	return { state, from, to, giveAmount, receiveAmount, rate, setGive, setReceive, setFrom, setTo, swap, finish };
 });

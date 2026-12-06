@@ -31,9 +31,9 @@ const details = useLanguage().localize(detailsTexts);
 				:placeholder="details.identifier.placeholder"
 			/>
 			<ul class="check-list">
-				<li v-for="(check, index) in details.checks" :key="`check-list-item-${index}`" class="check-list__item">
+				<li v-for="check in details.checks" :key="check.name" class="check-list__item">
 					<label class="check-list__label">
-						<input v-model="state.checks[index]" class="check-list__input" type="checkbox" :required="check.required" />
+						<input v-model="state[check.name]" class="check-list__input" type="checkbox" :required="check.required" />
 						<span class="check-list__icon"><i class="icon-check"></i></span>
 						<span class="check-list__text">{{ check.title }}</span>
 					</label>
@@ -44,7 +44,7 @@ const details = useLanguage().localize(detailsTexts);
 				class="exchange-form__field"
 				name="email"
 				type="email"
-				:required="state.checks[2]"
+				:required="state.sendEmail"
 				:label="details.email.label"
 				:placeholder="details.email.placeholder"
 			/>
