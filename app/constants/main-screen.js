@@ -6,16 +6,16 @@ export const mainScreen = {
 	uk: {
 		title: 'Обмін валюти',
 		botTitle: 'Telegram bot',
-		info: ['201 криптовалюта', 'Без реєстрації', 'Фіксована ставка'],
+		info: ['8 криптовалют', 'Без реєстрації', 'Фіксована ставка'],
 	},
 	en: {
 		title: 'Currency exchange',
 		botTitle: 'Telegram bot',
-		info: ['201 cryptocurrencies', 'No registration', 'Fixed rate'],
+		info: ['8 cryptocurrencies', 'No registration', 'Fixed rate'],
 	},
 	pl: {
 		title: 'Wymiana walut',
 		botTitle: 'Telegram bot',
-		info: ['201 kryptowalut', 'Bez rejestracji', 'Stały kurs'],
+		info: ['8 kryptowalut', 'Bez rejestracji', 'Stały kurs'],
 	},
 };

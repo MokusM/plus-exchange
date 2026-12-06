@@ -131,7 +131,7 @@ export const deposit = {
 export const done = {
 	uk: {
 		title: 'Обмін виконано',
-		text: 'Обмін почнеться автоматично, щойно депозит надійде на вказану нижче адресу.',
+		text: 'Монети надіслано на вашу адресу. Деталі обміну й хеш транзакції — нижче.',
 		infoTitle: 'Деталі обміну',
 		time: 'Час, витрачений на цей обмін: 00:06:54',
 		receiveTitle: 'Обмін на',
@@ -141,7 +141,7 @@ export const done = {
 	},
 	en: {
 		title: 'Exchange completed',
-		text: 'The exchange will start automatically as soon as the deposit arrives at the address below.',
+		text: 'The coins have been sent to your address. The exchange details and the transaction hash are below.',
 		infoTitle: 'Exchange details',
 		time: 'Time spent on this exchange: 00:06:54',
 		receiveTitle: 'Exchanged for',
@@ -151,7 +151,7 @@ export const done = {
 	},
 	pl: {
 		title: 'Wymiana wykonana',
-		text: 'Wymiana rozpocznie się automatycznie, gdy tylko depozyt dotrze na podany niżej adres.',
+		text: 'Monety zostały wysłane na Twój adres. Szczegóły wymiany i hash transakcji znajdziesz poniżej.',
 		infoTitle: 'Szczegóły wymiany',
 		time: 'Czas poświęcony na tę wymianę: 00:06:54',
 		receiveTitle: 'Wymiana na',
