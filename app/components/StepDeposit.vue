@@ -54,15 +54,15 @@ const copy = async (value, element, message) => {
 
 <template>
 	<div class="step-deposit">
-		<div class="step-title">
+		<h2 class="step-title">
 			{{ deposit.title }} <span class="step-deposit__amount"><span ref="amount">{{ giveValue }}</span> {{ from.code }}</span>
 			<button type="button" class="step-deposit__copy" :aria-label="deposit.copyLabel" @click="copy(giveValue, amount, deposit.amountCopied)">
-				<i class="icon-copy"></i>
+				<i class="icon-copy" aria-hidden="true"></i>
 			</button>
-		</div>
+		</h2>
 		<p class="step-deposit__description">{{ deposit.description }}</p>
 		<div class="deposit-address">
-			<div class="deposit-address__title">{{ deposit.addressTitle }}</div>
+			<h3 class="deposit-address__title">{{ deposit.addressTitle }}</h3>
 			<div class="deposit-address__code">
 				<div class="deposit-address__icon">
 					<img class="deposit-address__icon-image" :src="from.icon" alt="" />
@@ -71,21 +71,21 @@ const copy = async (value, element, message) => {
 			</div>
 			<button type="button" class="deposit-address__copy" @click="copy(order.depositAddress, address, deposit.addressCopied)">
 				{{ copiedText === order.depositAddress ? deposit.copied : deposit.copy }}
-				<i class="deposit-address__copy-icon icon-copy"></i>
+				<i class="deposit-address__copy-icon icon-copy" aria-hidden="true"></i>
 			</button>
-			<div class="deposit-address__rate"><i class="deposit-address__rate-icon icon-lock-time"></i> <span>{{ deposit.rateLock }}</span></div>
+			<div class="deposit-address__rate"><i class="deposit-address__rate-icon icon-lock-time" aria-hidden="true"></i> <span>{{ deposit.rateLock }}</span></div>
 			<div class="deposit-address__id">{{ labels.id }} {{ order.id }}</div>
-			<div class="deposit-address__qr" v-html="qr"></div>
+			<div class="deposit-address__qr" role="img" :aria-label="deposit.qrLabel" v-html="qr"></div>
 		</div>
 		<OrderInfo :title="deposit.infoTitle" :items="items" :rate="rate" />
 		<div class="check-info">
-			<div class="check-info__icon"><i class="icon-check"></i></div>
+			<div class="check-info__icon" aria-hidden="true"><i class="icon-check"></i></div>
 			<div class="check-info__text">{{ deposit.note }}</div>
 		</div>
 		<div class="step-deposit__buttons">
 			<NuxtLink to="/exchange/done" class="button button--yellow step-deposit__next">
 				{{ deposit.next }}
-				<i class="step-deposit__next-icon icon-arr-right"></i>
+				<i class="step-deposit__next-icon icon-arr-right" aria-hidden="true"></i>
 			</NuxtLink>
 		</div>
 		<p class="visually-hidden" role="status">{{ status }}</p>

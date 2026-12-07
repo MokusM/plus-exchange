@@ -21,7 +21,7 @@ useParallax(() => [
 <template>
 	<section class="main-screen">
 		<div class="wrapper">
-			<div class="main-screen__plus-wrapper">
+			<div class="main-screen__plus-wrapper" aria-hidden="true">
 				<i ref="plus" class="main-screen__plus icon-plus"></i>
 			</div>
 			<h1 ref="title" class="main-screen__title">{{ mainScreen.title }}</h1>

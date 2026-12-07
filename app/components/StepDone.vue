@@ -31,7 +31,7 @@ const items = computed(() => [
 
 <template>
 	<div class="step-done">
-		<div class="step-title step-title--large"><span class="step-done__status"><i class="icon-check"></i></span> {{ done.title }}</div>
+		<h2 class="step-title step-title--large"><span class="step-done__status" aria-hidden="true"><i class="icon-check"></i></span> {{ done.title }}</h2>
 		<div class="step-done__text">{{ done.text }}</div>
 		<OrderInfo :id="order.id" :title="done.infoTitle" :items="items" :rate="rate" :time="done.time" />
 		<div class="step-done__buttons">

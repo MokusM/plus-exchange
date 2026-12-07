@@ -100,6 +100,7 @@ export const deposit = {
 		addressCopied: 'Адресу депозиту скопійовано',
 		copyFailed: 'Не вдалося скопіювати: текст виділено, скопіюйте його вручну',
 		rateLock: 'Курс зафіксовано на 30 хвилин',
+		qrLabel: 'QR-код адреси депозиту',
 	},
 	en: {
 		title: '2. Send',
@@ -117,6 +118,7 @@ export const deposit = {
 		addressCopied: 'Deposit address copied',
 		copyFailed: 'Couldn’t copy: the text is selected, copy it manually',
 		rateLock: 'Rate locked for 30 minutes',
+		qrLabel: 'Deposit address QR code',
 	},
 	pl: {
 		title: '2. Wysyłamy',
@@ -134,6 +136,7 @@ export const deposit = {
 		addressCopied: 'Adres depozytu skopiowany',
 		copyFailed: 'Nie udało się skopiować: tekst jest zaznaczony, skopiuj go ręcznie',
 		rateLock: 'Kurs jest stały przez 30 minut',
+		qrLabel: 'Kod QR adresu depozytu',
 	},
 };
 

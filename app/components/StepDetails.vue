@@ -11,7 +11,7 @@ const details = useLanguage().localize(detailsTexts);
 
 <template>
 	<div class="step-details">
-		<div class="step-title">{{ details.title }}</div>
+		<h2 class="step-title">{{ details.title }}</h2>
 		<p class="step-details__description">{{ details.description }}</p>
 		<form class="exchange-form" @submit.prevent="navigateTo('/exchange/deposit')">
 			<ExchangeFilter wide />
@@ -34,7 +34,7 @@ const details = useLanguage().localize(detailsTexts);
 				<li v-for="check in details.checks" :key="check.name" class="check-list__item">
 					<label class="check-list__label">
 						<input v-model="state[check.name]" class="check-list__input" type="checkbox" :required="check.required" />
-						<span class="check-list__icon"><i class="icon-check"></i></span>
+						<span class="check-list__icon" aria-hidden="true"><i class="icon-check"></i></span>
 						<span class="check-list__text">{{ check.title }}</span>
 					</label>
 				</li>
@@ -50,12 +50,12 @@ const details = useLanguage().localize(detailsTexts);
 			/>
 			<div class="exchange-form__buttons">
 				<div class="exchange-form__info">
-					<i class="exchange-form__info-icon icon-inf"></i>
+					<i class="exchange-form__info-icon icon-inf" aria-hidden="true"></i>
 					{{ details.info }}
 				</div>
 				<button type="submit" class="button button--yellow exchange-form__submit">
 					{{ details.submit }}
-					<i class="exchange-form__submit-icon icon-arr-right"></i>
+					<i class="exchange-form__submit-icon icon-arr-right" aria-hidden="true"></i>
 				</button>
 			</div>
 		</form>

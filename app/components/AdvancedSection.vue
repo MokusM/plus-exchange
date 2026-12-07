@@ -27,6 +27,21 @@ const choose = (index) => {
 	active.value = index;
 };
 
+const onTabKeydown = (event) => {
+	const count = advantages.value.items.length;
+	const targets = { ArrowDown: active.value + 1, ArrowRight: active.value + 1, ArrowUp: active.value - 1, ArrowLeft: active.value - 1, Home: 0, End: count - 1 };
+
+	if (!(event.key in targets)) {
+		return;
+	}
+
+	event.preventDefault();
+	const index = (targets[event.key] + count) % count;
+
+	choose(index);
+	event.currentTarget.closest('[role=tablist]').querySelectorAll('[role=tab]')[index].focus();
+};
+
 watch(isPlaying, (value) => {
 	clearInterval(timer);
 
@@ -52,15 +67,26 @@ onBeforeUnmount(() => clearInterval(timer));
 				{{ advantages.title }}
 			</h2>
 			<div class="advanced__tabs" @mouseenter="isHovered = true" @mouseleave="isHovered = false" @focusin="isStopped = true">
-				<ul class="advanced-nav" :class="{ 'advanced-nav--still': isStill, 'advanced-nav--paused': isHovered }">
+				<ul class="advanced-nav" role="tablist" :aria-label="advantages.title" :class="{ 'advanced-nav--still': isStill, 'advanced-nav--paused': isHovered }">
 					<li
 						v-for="(item, index) in advantages.items"
 						:key="`advanced-nav-item-${index}`"
 						class="advanced-nav__item"
 						:class="{ 'advanced-nav__item--active': index === active }"
+						role="presentation"
 					>
-						<button type="button" class="advanced-nav__link" @click="choose(index)">
-							<svg class="advanced-nav__icon" width="20" height="20" viewBox="0 0 20 20">
+						<button
+							:id="`advanced-tab-${index}`"
+							type="button"
+							class="advanced-nav__link"
+							role="tab"
+							:aria-selected="index === active"
+							:aria-controls="`advanced-panel-${index}`"
+							:tabindex="index === active ? 0 : -1"
+							@click="choose(index)"
+							@keydown="onTabKeydown"
+						>
+							<svg class="advanced-nav__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
 								<circle cx="10" cy="10" r="8" class="advanced-nav__ring" />
 								<circle class="advanced-nav__circle" cx="10" cy="10" r="8" />
 							</svg>
@@ -71,11 +97,14 @@ onBeforeUnmount(() => clearInterval(timer));
 				<div class="advanced__content">
 					<div
 						v-for="(item, index) in advantages.items"
+						:id="`advanced-panel-${index}`"
 						:key="`advanced-item-${index}`"
 						class="advanced-item"
 						:class="{ 'advanced-item--hidden': index !== active }"
+						role="tabpanel"
+						:aria-labelledby="`advanced-tab-${index}`"
 					>
-						<div class="advanced-item__plus-wrapper">
+						<div class="advanced-item__plus-wrapper" aria-hidden="true">
 							<div ref="pluses" class="advanced-item__plus icon-plus"></div>
 						</div>
 						<p class="advanced-item__text" v-html="item.text"></p>
@@ -113,7 +142,7 @@ onBeforeUnmount(() => clearInterval(timer));
 		}
 
 		&::before {
-			content: attr(data-before);
+			content: attr(data-before) / "";
 			position: absolute;
 			top: 18px;
 			right: calc(100% + 18px);
@@ -122,7 +151,7 @@ onBeforeUnmount(() => clearInterval(timer));
 		}
 
 		&::after {
-			content: attr(data-after);
+			content: attr(data-after) / "";
 			position: absolute;
 			top: 18px;
 			left: calc(100% + 18px);
@@ -336,6 +365,7 @@ onBeforeUnmount(() => clearInterval(timer));
 		height: 0;
 		overflow: hidden;
 		opacity: 0;
+		visibility: hidden;
 	}
 
 	&__plus-wrapper {

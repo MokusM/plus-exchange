@@ -16,12 +16,12 @@ const labels = useLanguage().localize(orderLabels);
 <template>
 	<div class="order-info">
 		<div v-if="id" class="order-info__header">
-			<div class="order-info__title">{{ title }}</div>
+			<h3 class="order-info__title">{{ title }}</h3>
 			<div class="order-info__id">{{ labels.id }} <span>{{ id }}</span></div>
 		</div>
-		<div v-else class="order-info__title">{{ title }}</div>
+		<h3 v-else class="order-info__title">{{ title }}</h3>
 		<div v-if="time" class="order-info__time">
-			<i class="order-info__time-icon icon-inf"></i>
+			<i class="order-info__time-icon icon-inf" aria-hidden="true"></i>
 			<span class="order-info__time-text">{{ time }}</span>
 		</div>
 		<div class="order-info__box">

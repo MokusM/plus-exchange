@@ -26,7 +26,7 @@ onClickOutside(languageBox, () => {
 	<header class="header">
 		<div class="wrapper header__wrapper">
 			<NuxtLink to="/" class="logo" aria-label="PLUS">
-				<svg width="116" height="30" viewBox="0 0 116 30" fill="none">
+				<svg aria-hidden="true" width="116" height="30" viewBox="0 0 116 30" fill="none">
 					<path d="M50.943 24H44.8856V0H38.8281V30H44.8856H50.943H57.0004V24H50.943Z" fill="currentColor" />
 					<g class="logo__plus">
 						<path d="M12.1149 18V12H6.05744V18H0V24H6.05744V30H12.1149V24H18.1723V18H12.1149Z" fill="#FFCE00" />
@@ -55,7 +55,7 @@ onClickOutside(languageBox, () => {
 					@keydown.esc="isLanguageOpen = false"
 				>
 					<img class="language__flag" :src="language.flag" alt="" />
-					<i class="language__arrow icon-arr"></i>
+					<i class="language__arrow icon-arr" aria-hidden="true"></i>
 				</button>
 				<ul class="language__list" @keydown.esc="isLanguageOpen = false">
 					<li
@@ -88,7 +88,7 @@ onClickOutside(languageBox, () => {
 					:aria-pressed="theme.mode === activeMode"
 					@click="mode = theme.mode"
 				>
-					<i :class="theme.icon"></i>
+					<i :class="theme.icon" aria-hidden="true"></i>
 				</button>
 			</div>
 		</div>

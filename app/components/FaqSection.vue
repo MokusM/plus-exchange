@@ -36,10 +36,10 @@ const toggle = (index) => {
 <template>
 	<section class="faq">
 		<div class="wrapper">
-			<div class="faq__plus-wrapper faq__plus-wrapper--first">
+			<div class="faq__plus-wrapper faq__plus-wrapper--first" aria-hidden="true">
 				<i ref="plusFirst" class="faq__plus faq__plus--first icon-plus"></i>
 			</div>
-			<div class="faq__plus-wrapper faq__plus-wrapper--second">
+			<div class="faq__plus-wrapper faq__plus-wrapper--second" aria-hidden="true">
 				<i ref="plusSecond" class="faq__plus faq__plus--second icon-plus"></i>
 			</div>
 			<h2 ref="title" class="faq__title">{{ faq.title }}</h2>
@@ -53,7 +53,7 @@ const toggle = (index) => {
 					<div class="faq-item__line faq-item__line--top"></div>
 					<button type="button" class="faq-item__link" :aria-expanded="index === active" @click="toggle(index)">
 						<span>{{ item.question }}</span>
-						<i class="faq-item__icon icon-plus"></i>
+						<i class="faq-item__icon icon-plus" aria-hidden="true"></i>
 					</button>
 					<div ref="answers" class="faq-item__answer">
 						<p class="faq-item__text">{{ item.answer }}</p>
