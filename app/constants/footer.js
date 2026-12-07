@@ -4,7 +4,7 @@ export const footer = {
 		links: ['Політика конфіденційності', 'Правила користування'],
 	},
 	en: {
-		copyright: 'Demo: a remaster of my own 2021 interface, rates and data are fictional',
+		copyright: 'Demo: a remaster of my own 2021 interface; rates and data are fictional',
 		links: ['Privacy policy', 'Terms of use'],
 	},
 	pl: {

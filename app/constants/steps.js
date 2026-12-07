@@ -4,8 +4,8 @@ const list = (titles) => titles.map((title, index) => ({ title, to: routes[index
 
 export const steps = {
 	uk: {
-		title: 'Конвертер',
-		titleDesktop: 'криптовалюти',
+		title: 'Конвертер криптовалюти',
+		titleMobile: 'Конвертер',
 		list: list(['Деталі', 'Очікування депозиту', 'Підтвердження', 'Обмін', 'Завершення']),
 		breadcrumbs: {
 			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Обмін' }],
@@ -15,19 +15,19 @@ export const steps = {
 		description: 'PLUS — обмін криптовалют без реєстрації за фіксованим курсом. Демонстраційна версія інтерфейсу.',
 	},
 	en: {
-		title: 'Crypto',
-		titleDesktop: 'converter',
-		list: list(['Details', 'Awaiting deposit', 'Confirmation', 'Exchange', 'Completion']),
+		title: 'Crypto converter',
+		titleMobile: 'Converter',
+		list: list(['Details', 'Awaiting deposit', 'Confirmation', 'Exchange', 'Done']),
 		breadcrumbs: {
 			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Exchange' }],
 			done: [{ title: 'PLUS', to: '/' }, { title: 'Exchange', to: '/exchange' }, { title: 'Completed' }],
 		},
 		pageTitles: { home: 'Crypto exchange', details: 'Exchange', deposit: 'Awaiting deposit', done: 'Exchange completed' },
-		description: 'PLUS is a no-registration crypto exchange with a fixed rate. Interface demo.',
+		description: 'PLUS: swap crypto at a fixed rate, no sign-up needed. Interface demo.',
 	},
 	pl: {
-		title: 'Konwerter',
-		titleDesktop: 'kryptowalut',
+		title: 'Konwerter kryptowalut',
+		titleMobile: 'Konwerter',
 		list: list(['Szczegóły', 'Oczekiwanie na depozyt', 'Potwierdzenie', 'Wymiana', 'Zakończenie']),
 		breadcrumbs: {
 			exchange: [{ title: 'PLUS', to: '/' }, { title: 'Wymiana' }],
@@ -55,16 +55,16 @@ export const details = {
 	},
 	en: {
 		title: '1. Choose the coins to exchange and enter the amount.',
-		description: 'Please check the recipient address and the order details carefully, then press the “Exchange” button',
+		description: 'Please check the recipient address and the order details carefully, then click “Exchange”',
 		address: { label: 'Address', placeholder: 'Enter your wallet address ...' },
 		identifier: { label: 'Identifier', placeholder: 'Enter the identifier ...' },
 		email: { label: 'Email', placeholder: 'Your email ...' },
 		checks: [
-			{ name: 'forget', title: 'Don’t remember the entered data' },
-			{ name: 'rules', title: 'I have read and agree to the service rules', required: true },
+			{ name: 'forget', title: 'Don’t save my details' },
+			{ name: 'rules', title: 'I have read and agree to the terms of use', required: true },
 			{ name: 'sendEmail', title: 'Send the details to my email' },
 		],
-		info: 'The final exchange rate will be fixed',
+		info: 'The final exchange rate will be locked in',
 		submit: 'Exchange',
 	},
 	pl: {
@@ -99,18 +99,18 @@ export const deposit = {
 		rateLock: 'Курс зафіксовано на 30 хвилин',
 	},
 	en: {
-		title: '2. Sending',
-		copyLabel: 'Copy the amount',
+		title: '2. Send',
+		copyLabel: 'Copy amount',
 		description: 'The exchange will start automatically as soon as the deposit arrives at the address below.',
 		addressTitle: 'Deposit address',
 		infoTitle: 'Order details',
 		receiveTitle: 'You receive',
 		depositTitle: 'Deposit',
-		note: 'The page will update automatically once the payment is confirmed. Already sent it? Press “Payment sent”',
+		note: 'The page will update automatically once the payment is confirmed. Already sent it? Click “Payment sent”',
 		next: 'Payment sent',
 		copy: 'Copy',
 		copied: 'Copied',
-		rateLock: 'The rate is fixed for 30 minutes',
+		rateLock: 'Rate locked for 30 minutes',
 	},
 	pl: {
 		title: '2. Wysyłamy',
@@ -143,7 +143,7 @@ export const done = {
 		title: 'Exchange completed',
 		text: 'The coins have been sent to your address. The exchange details and the transaction hash are below.',
 		infoTitle: 'Exchange details',
-		time: 'Time spent on this exchange: 00:06:54',
+		time: 'This exchange took 00:06:54',
 		receiveTitle: 'Exchanged for',
 		depositTitle: 'Deposit',
 		newExchange: 'New exchange',

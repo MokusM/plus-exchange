@@ -13,13 +13,13 @@ export const errorPage = {
 	en: {
 		notFound: {
 			title: 'Page not found',
-			text: 'There is no such page in PLUS: the address may contain a typo or the link may be outdated. You can start an exchange from the home page.',
+			text: 'This page doesn’t exist on PLUS: the address may have a typo, or the link may be outdated. You can start an exchange from the home page.',
 		},
 		failed: {
 			title: 'Something went wrong',
-			text: 'The page did not open because of an error. Try again or start an exchange from the home page.',
+			text: 'The page failed to load because of an error. Try again or start an exchange from the home page.',
 		},
-		home: 'Home page',
+		home: 'Back to home',
 	},
 	pl: {
 		notFound: {

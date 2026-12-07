@@ -17,14 +17,14 @@ export const advantages = {
 		],
 	},
 	en: {
-		title: 'Fixed percentage',
+		title: 'Fixed fee',
 		items: [
 			{
 				title: 'No limits',
-				text: 'Crypto exchange without restrictions. Who sets limits anyway? <span>PLUS</span> has no minimum or maximum amount: exchange as much as you need, whenever it suits you.',
+				text: 'Swap crypto with no restrictions. Who needs limits anyway? <span>PLUS</span> has no minimum or maximum amount: exchange as much as you need, whenever you like.',
 			},
 			{
-				title: 'Fixed percentage',
+				title: 'Fixed fee',
 				text: 'The <span>PLUS</span> fee is always the same percentage, already included in the “Receive” amount. The rate is locked for 30 minutes: you get exactly what the calculator showed.',
 			},
 			{

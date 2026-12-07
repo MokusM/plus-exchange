@@ -296,6 +296,14 @@ textarea {
 	}
 }
 
+.show-mobile {
+	display: none;
+
+	@include media($breakpoint-mobile) {
+		display: inline;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,

@@ -23,7 +23,7 @@ export const support = {
 		],
 		submit: 'Send',
 		note: 'The message will be sent to:',
-		sent: 'Thank you, your message has been received. This is a demo, so no email is actually sent; a real service would reply to the address you entered.',
+		sent: 'Thanks, your message has been received. This is a demo, so no email actually goes out; a real service would reply to the address you entered.',
 	},
 	pl: {
 		title: 'Pomoc',

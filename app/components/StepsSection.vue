@@ -24,7 +24,7 @@ useParallax(() => [[title.value, 105]]);
 					<template v-else>{{ crumb.title }}</template>
 				</li>
 			</ul>
-			<h1 ref="title" class="steps-section__title">{{ steps.title }} <span class="hide-mobile">{{ steps.titleDesktop }}</span></h1>
+			<h1 ref="title" class="steps-section__title"><span class="hide-mobile">{{ steps.title }}</span><span class="show-mobile">{{ steps.titleMobile }}</span></h1>
 			<div class="steps-section__body">
 				<div class="steps-section__main">
 					<slot />

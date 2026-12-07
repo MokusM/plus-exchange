@@ -33,27 +33,27 @@ export const faq = {
 		items: [
 			{
 				question: 'What is PLUS?',
-				answer: 'PLUS is a crypto exchange service with no registration. You pick a pair of coins, enter the amount and your wallet address, and we lock the rate for 30 minutes and send the coins as soon as the deposit arrives. This is a demo of the interface: there are no real payments, sign-ups or requests to exchanges here.',
+				answer: 'PLUS is a crypto exchange service with no registration. You pick a pair of coins, enter the amount and your wallet address, and we lock the rate for 30 minutes and send the coins as soon as the deposit arrives. This is a demo of the interface: there are no real payments, no sign-ups and no calls to real exchanges here.',
 			},
 			{
 				question: 'How does PLUS work?',
-				answer: 'The calculator shows right away how much you will get. After you press “Exchange”, the service creates an order with a deposit address. Once the network confirms the payment, the exchange runs automatically and the order page updates by itself, so there is nothing else to click.',
+				answer: 'The calculator shows right away how much you will get. After you click “Exchange”, the service creates an order with a deposit address. Once the network confirms the payment, the exchange runs automatically and the order page updates by itself, so there is nothing else to click.',
 			},
 			{
 				question: 'Why do people trust us?',
 				answer: 'The rate is locked before you pay, and every step of the order is visible on the page: address, amount, transaction hash. We never hold your coins longer than the exchange takes.',
 			},
 			{
-				question: 'How does a crypto exchanger work?',
-				answer: 'The exchanger takes one coin and sends another at a rate agreed in advance. The service fee is already included in the “Receive” amount.',
+				question: 'How does a crypto swap service work?',
+				answer: 'The service takes one coin and sends another at a rate agreed in advance. The service fee is already included in the “Receive” amount.',
 			},
 			{
 				question: 'Can I exchange cryptocurrency for fiat money?',
-				answer: 'This version only supports exchanges between cryptocurrencies. To withdraw to a card, swap your coins for USDT and use an exchange that works with your bank.',
+				answer: 'This version only supports crypto-to-crypto swaps. To withdraw to a card, swap your coins for USDT and use an exchange that works with your bank.',
 			},
 			{
 				question: 'How do I buy cryptocurrency?',
-				answer: 'In the “Send” field pick a coin you already have, and in the “Receive” field the one you want to buy. Enter your wallet address and press “Exchange”.',
+				answer: 'In the “Send” field, pick a coin you already have; in the “Receive” field, pick the one you want to buy. Enter your wallet address and click “Exchange”.',
 			},
 		],
 	},
