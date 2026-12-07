@@ -98,7 +98,7 @@ onClickOutside(languageBox, () => {
 <style scoped lang="scss">
 .header {
 	position: relative;
-	z-index: 10;
+	z-index: $z-header;
 	width: 100%;
 	min-width: $min-width;
 	padding: 67px 0 20px;

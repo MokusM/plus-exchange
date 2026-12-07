@@ -200,7 +200,7 @@ onClickOutside(root, () => {
 		position: absolute;
 		top: 100%;
 		left: 0;
-		z-index: 1000;
+		z-index: $z-dropdown;
 		min-width: 100%;
 		margin: 2px 0 0;
 		border: 1px solid rgba(0, 0, 0, 0.15);

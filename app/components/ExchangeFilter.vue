@@ -117,7 +117,7 @@ const receiveError = computed(() => amountError(state.value.receive));
 		position: absolute;
 		top: 18px;
 		left: 37.7%;
-		z-index: 101;
+		z-index: $z-raised;
 		width: 60px;
 		height: 60px;
 		border-radius: 4px;

@@ -25,6 +25,11 @@ $breakpoint-small: 374px;
 
 $transition: all 0.2s linear;
 
+$z-header: 10;
+$z-raised: 101;
+$z-dropdown: 1000;
+$z-popup: 8010;
+
 @mixin font($size, $line-height, $color) {
 	font-size: $size;
 	line-height: $line-height;

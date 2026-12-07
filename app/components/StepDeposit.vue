@@ -53,7 +53,6 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 				<i class="deposit-address__copy-icon icon-copy"></i>
 			</button>
 			<div class="deposit-address__rate"><i class="deposit-address__rate-icon icon-lock-time"></i> <span>{{ deposit.rateLock }}</span></div>
-			<br />
 			<div class="deposit-address__id">{{ labels.id }} {{ order.id }}</div>
 			<div class="deposit-address__qr" v-html="qr"></div>
 		</div>
@@ -234,7 +233,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 	}
 
 	&__rate {
-		display: inline-block;
+		width: fit-content;
 		margin-bottom: 24px;
 		padding: 15px 23px;
 		border: 1px solid $color-border;

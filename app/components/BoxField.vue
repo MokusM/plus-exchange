@@ -94,7 +94,7 @@ watchEffect(() => {
 		position: absolute;
 		bottom: 0;
 		left: 0;
-		z-index: 101;
+		z-index: $z-raised;
 		width: 0;
 		height: 3px;
 		border-radius: 4px 0px 4px 4px;
