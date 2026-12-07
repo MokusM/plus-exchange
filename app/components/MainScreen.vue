@@ -68,7 +68,7 @@ useParallax(() => [
 		top: 0;
 		display: block;
 		font-size: 520px;
-		color: $color-title;
+		color: $color-ghost;
 		opacity: 0.2;
 	}
 
@@ -78,7 +78,7 @@ useParallax(() => [
 		font-weight: 700;
 		text-transform: uppercase;
 
-		@include font(96px, 100px, $color-title);
+		@include font(96px, 100px, $color-ghost);
 
 		@include media-between($breakpoint-mobile + 1, $breakpoint-tablet) {
 			font-size: 76px;
@@ -134,7 +134,7 @@ useParallax(() => [
 		font-weight: 500;
 		opacity: var(--opacity-half);
 
-		@include font(14px, 17px, $color-white);
+		@include font(14px, 17px, $color-text);
 
 		@include media-between($breakpoint-mobile + 1, $breakpoint-tablet) {
 			padding: 0 15px;

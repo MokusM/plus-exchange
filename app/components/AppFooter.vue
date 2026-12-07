@@ -45,7 +45,7 @@ const footer = useLanguage().localize(footerTexts);
 	&__copyright {
 		font-weight: 500;
 
-		@include font(14px, 17px, $color-white);
+		@include font(14px, 17px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			margin-bottom: 49px;
@@ -55,7 +55,7 @@ const footer = useLanguage().localize(footerTexts);
 	&__link {
 		font-weight: 500;
 
-		@include font(14px, 17px, $color-white);
+		@include font(14px, 17px, $color-text);
 
 		&:hover {
 			color: $color-accent-text;

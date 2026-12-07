@@ -121,7 +121,7 @@ const receiveError = computed(() => amountError(state.value.receive));
 		width: 60px;
 		height: 60px;
 		border-radius: 4px;
-		background: $color-dark-light;
+		background: $color-surface-hover;
 
 		@include media-between($breakpoint-mobile + 1, $breakpoint-tablet) {
 			left: 50%;

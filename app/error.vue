@@ -49,7 +49,7 @@ const goHome = () => clearError({ redirect: '/' });
 		padding: 15px 0;
 		font-weight: 700;
 
-		@include font(200px, 200px, $color-title);
+		@include font(200px, 200px, $color-ghost);
 
 		@include media($breakpoint-mobile) {
 			font-size: 120px;
@@ -62,7 +62,7 @@ const goHome = () => clearError({ redirect: '/' });
 		padding: 15px 0 47px;
 		font-weight: 500;
 
-		@include font(14px, 20px, $color-white);
+		@include font(14px, 20px, $color-text);
 	}
 
 	&__button {

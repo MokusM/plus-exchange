@@ -71,13 +71,13 @@ const labels = useLanguage().localize(orderLabels);
 		margin-bottom: 16px;
 		font-weight: 600;
 
-		@include font(18px, 22px, $color-white);
+		@include font(18px, 22px, $color-text);
 	}
 
 	&__id {
 		font-weight: 300;
 
-		@include font(16px, 20px, $color-white);
+		@include font(16px, 20px, $color-text);
 
 		span {
 			color: var(--color-gray);
@@ -128,7 +128,7 @@ const labels = useLanguage().localize(orderLabels);
 		letter-spacing: 0.02em;
 		opacity: var(--opacity-half);
 
-		@include font(16px, 20px, $color-white);
+		@include font(16px, 20px, $color-text);
 	}
 
 	&__currency {
@@ -160,7 +160,7 @@ const labels = useLanguage().localize(orderLabels);
 		letter-spacing: 0.02em;
 		overflow-wrap: break-word;
 
-		@include font(16px, 20px, $color-white);
+		@include font(16px, 20px, $color-text);
 	}
 
 	&__text {
@@ -170,7 +170,7 @@ const labels = useLanguage().localize(orderLabels);
 		letter-spacing: 0.02em;
 		overflow-wrap: break-word;
 
-		@include font(16px, 20px, $color-white);
+		@include font(16px, 20px, $color-text);
 	}
 
 	&__hash {
@@ -180,7 +180,7 @@ const labels = useLanguage().localize(orderLabels);
 		letter-spacing: 0.02em;
 		overflow-wrap: break-word;
 
-		@include font(14px, 17px, $color-white);
+		@include font(14px, 17px, $color-text);
 
 		span {
 			color: $color-accent-text;
@@ -196,7 +196,7 @@ const labels = useLanguage().localize(orderLabels);
 		letter-spacing: 0.02em;
 		text-align: center;
 
-		@include font(16px, 20px, $color-white);
+		@include font(16px, 20px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			font-size: 13px;

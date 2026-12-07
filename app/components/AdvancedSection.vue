@@ -101,7 +101,7 @@ onBeforeUnmount(() => clearInterval(timer));
 		font-weight: 700;
 		text-transform: uppercase;
 
-		@include font(70px, 85px, $color-title);
+		@include font(70px, 85px, $color-ghost);
 
 		@include media-between($breakpoint-mobile + 1, $breakpoint-tablet) {
 			font-size: 42px;
@@ -191,7 +191,7 @@ onBeforeUnmount(() => clearInterval(timer));
 		text-transform: uppercase;
 		opacity: var(--opacity-half);
 
-		@include font(24px, 29px, $color-white);
+		@include font(24px, 29px, $color-text);
 
 		@include media($breakpoint-desktop) {
 			font-size: 20px;
@@ -225,7 +225,7 @@ onBeforeUnmount(() => clearInterval(timer));
 				display: none;
 				width: 100%;
 				height: 2px;
-				background: $color-white;
+				background: $color-text;
 				opacity: 0.1;
 			}
 		}
@@ -354,7 +354,7 @@ onBeforeUnmount(() => clearInterval(timer));
 	&__plus {
 		position: relative;
 		font-size: 439px;
-		color: $color-title;
+		color: $color-ghost;
 		opacity: 0.5;
 
 		@include media($breakpoint-tablet) {

@@ -137,7 +137,7 @@ watch(isOpen, async (value) => {
 		margin-bottom: 26px;
 		font-weight: 600;
 
-		@include font(36px, 44px, $color-white);
+		@include font(36px, 44px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			font-size: 24px;
@@ -150,7 +150,7 @@ watch(isOpen, async (value) => {
 		outline: none;
 		font-weight: 400;
 
-		@include font(18px, 28px, $color-white);
+		@include font(18px, 28px, $color-text);
 	}
 
 	&__field {
@@ -183,7 +183,7 @@ watch(isOpen, async (value) => {
 		}
 
 		a {
-			color: $color-white;
+			color: $color-text;
 		}
 	}
 

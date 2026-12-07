@@ -85,7 +85,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		height: 22px;
 		margin-left: 4px;
 		border-radius: 4px;
-		background: $color-dark;
+		background: $color-surface;
 		font-size: 14px;
 		vertical-align: middle;
 		color: $color-accent-text;
@@ -123,7 +123,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		padding: 15px 0;
 		font-weight: 500;
 
-		@include font(14px, 17px, $color-white);
+		@include font(14px, 17px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			margin-top: 0;
@@ -139,7 +139,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 	margin-bottom: 28px;
 	padding: 30px 30px;
 	border-radius: 4px;
-	background: $color-dark;
+	background: $color-surface;
 
 	@include media($breakpoint-mobile) {
 		margin-top: 5px;
@@ -153,7 +153,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		font-weight: 500;
 		opacity: var(--opacity-half);
 
-		@include font(18px, 22px, $color-white);
+		@include font(18px, 22px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			padding-right: 0;
@@ -167,7 +167,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		font-weight: 300;
 		letter-spacing: 0.02em;
 
-		@include font(24px, 29px, $color-white);
+		@include font(24px, 29px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			padding-right: 0;
@@ -210,7 +210,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		font-weight: 600;
 		letter-spacing: 0.02em;
 
-		@include font(18px, 22px, $color-white);
+		@include font(18px, 22px, $color-text);
 
 		&:hover {
 			.deposit-address__copy-icon {
@@ -228,7 +228,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		height: 22px;
 		margin-left: 10px;
 		border-radius: 4px;
-		background: $color-dark;
+		background: $color-surface;
 		font-size: 15px;
 		color: $color-accent-text;
 	}
@@ -239,11 +239,11 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		padding: 15px 23px;
 		border: 1px solid $color-border;
 		border-radius: 4px;
-		background: $color-dark;
+		background: $color-surface;
 		font-weight: 600;
 		letter-spacing: 0.02em;
 
-		@include font(16px, 20px, $color-white);
+		@include font(16px, 20px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			padding: 15px 19px;
@@ -266,11 +266,11 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 		padding: 16px 24px;
 		border: 1px solid $color-border;
 		border-radius: 4px;
-		background: $color-dark;
+		background: $color-surface;
 		font-weight: 600;
 		letter-spacing: 0.02em;
 
-		@include font(16px, 20px, $color-white);
+		@include font(16px, 20px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			padding: 14px 19px;

@@ -173,7 +173,7 @@ ul {
 }
 
 a {
-	color: $color-white;
+	color: $color-text;
 	text-decoration: none;
 	outline: none;
 	transition: $transition;
@@ -265,11 +265,11 @@ textarea {
 	}
 
 	&--dark {
-		background: $color-dark;
+		background: $color-surface;
 		color: $color-accent-text;
 
 		&:hover {
-			background: $color-dark-light;
+			background: $color-surface-hover;
 		}
 	}
 }
@@ -277,7 +277,7 @@ textarea {
 .step-title {
 	font-weight: 600;
 
-	@include font(18px, 22px, $color-white);
+	@include font(18px, 22px, $color-text);
 
 	&--large {
 		font-size: 24px;

@@ -83,7 +83,7 @@ watchEffect(() => {
 	display: flex;
 	height: 98px;
 	border-radius: 4px;
-	background: $color-dark;
+	background: $color-surface;
 
 	@include media($breakpoint-mobile) {
 		height: 85px;
@@ -118,7 +118,7 @@ watchEffect(() => {
 		font-weight: 500;
 		opacity: var(--opacity-half);
 
-		@include font(18px, 22px, $color-white);
+		@include font(18px, 22px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			padding: 17px 21px 0px;
@@ -136,7 +136,7 @@ watchEffect(() => {
 		font-weight: 300;
 		letter-spacing: 0.02em;
 
-		@include font(24px, 29px, $color-white);
+		@include font(24px, 29px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			padding: 10px 20px;

@@ -76,7 +76,7 @@ const items = computed(() => [
 			font-weight: 500;
 			opacity: 0.6;
 
-			@include font(14px, 17px, $color-white);
+			@include font(14px, 17px, $color-text);
 		}
 	}
 

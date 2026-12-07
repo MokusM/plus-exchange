@@ -141,7 +141,7 @@ onClickOutside(root, () => {
 		width: 100%;
 		height: 98px;
 		padding: 10px 32px 10px 10px;
-		background: $color-select;
+		background: $color-surface-alt;
 		font-weight: normal;
 		transition: none;
 
@@ -205,7 +205,7 @@ onClickOutside(root, () => {
 		margin: 2px 0 0;
 		border: 1px solid rgba(0, 0, 0, 0.15);
 		border-radius: 4px;
-		background: $color-dark;
+		background: $color-surface;
 		box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
 		overflow: hidden;
 
@@ -230,7 +230,7 @@ onClickOutside(root, () => {
 
 		&::-webkit-scrollbar-thumb {
 			border-radius: 4px;
-			background-color: $color-dark-light;
+			background-color: $color-surface-hover;
 		}
 	}
 
@@ -246,11 +246,11 @@ onClickOutside(root, () => {
 		cursor: pointer;
 		transition: $transition;
 
-		@include font(18px, 22px, $color-white);
+		@include font(18px, 22px, $color-text);
 
 		&:hover,
 		&--active {
-			background: $color-dark-light;
+			background: $color-surface-hover;
 		}
 
 		&:focus-visible {

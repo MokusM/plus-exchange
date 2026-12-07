@@ -92,7 +92,7 @@ const toggle = (index) => {
 	}
 
 	&__plus {
-		color: $color-title;
+		color: $color-ghost;
 		opacity: 0.5;
 
 		&--first {
@@ -111,7 +111,7 @@ const toggle = (index) => {
 		font-weight: 700;
 		text-transform: uppercase;
 
-		@include font(70px, 85px, $color-title);
+		@include font(70px, 85px, $color-ghost);
 
 		@include media($breakpoint-mobile) {
 			text-align: center;
@@ -163,7 +163,7 @@ const toggle = (index) => {
 		padding: 33px 45px 33px 0;
 		font-weight: 500;
 
-		@include font(24px, 29px, $color-white);
+		@include font(24px, 29px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			font-size: 20px;
@@ -193,7 +193,7 @@ const toggle = (index) => {
 		padding-bottom: 32px;
 		font-weight: 400;
 
-		@include font(18px, 28px, $color-white);
+		@include font(18px, 28px, $color-text);
 	}
 
 	&--active {

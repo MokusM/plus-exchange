@@ -116,7 +116,7 @@ onClickOutside(languageBox, () => {
 }
 
 .logo {
-	color: $color-white;
+	color: $color-text;
 
 	&__plus {
 		position: relative;
@@ -138,7 +138,7 @@ onClickOutside(languageBox, () => {
 	margin-right: 8px;
 	margin-left: auto;
 	border-radius: 2px;
-	background: $color-black;
+	background: $color-control;
 
 	&__select {
 		position: relative;
@@ -149,7 +149,7 @@ onClickOutside(languageBox, () => {
 		height: 37px;
 		padding-right: 18px;
 		border-radius: 2px;
-		background: $color-black;
+		background: $color-control;
 		transition: all 0s;
 	}
 
@@ -176,12 +176,12 @@ onClickOutside(languageBox, () => {
 		top: 100%;
 		display: none;
 		border-radius: 0 0 2px 2px;
-		background: $color-dark;
+		background: $color-surface;
 	}
 
 	&__item {
 		&--active {
-			background: $color-dark-light;
+			background: $color-surface-hover;
 		}
 	}
 
@@ -195,10 +195,10 @@ onClickOutside(languageBox, () => {
 	}
 
 	&--active {
-		background: $color-dark;
+		background: $color-surface;
 
 		.language__select {
-			background: $color-dark;
+			background: $color-surface;
 		}
 
 		.language__arrow {
@@ -221,17 +221,17 @@ onClickOutside(languageBox, () => {
 		width: 40px;
 		height: 37px;
 		border-bottom: 1px solid var(--color-control-line);
-		background: $color-black;
+		background: $color-control;
 		font-size: 15px;
 		color: var(--color-icon-dim);
 
 		&--active {
-			border-bottom: 1px solid $color-white;
-			color: $color-white;
+			border-bottom: 1px solid $color-text;
+			color: $color-text;
 		}
 
 		&:hover {
-			color: $color-white;
+			color: $color-text;
 		}
 	}
 }

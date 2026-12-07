@@ -67,7 +67,7 @@ useParallax(() => [[title.value, 105]]);
 		padding: 15px 0;
 		font-weight: 700;
 
-		@include font(48px, 59px, $color-title);
+		@include font(48px, 59px, $color-ghost);
 
 		@include media($breakpoint-tablet) {
 			font-size: 40px;
@@ -153,7 +153,7 @@ useParallax(() => [[title.value, 105]]);
 	}
 
 	&__link {
-		color: $color-white;
+		color: $color-text;
 	}
 }
 
@@ -191,7 +191,7 @@ useParallax(() => [[title.value, 105]]);
 		opacity: var(--opacity-muted);
 		transition: $transition;
 
-		@include font(14px, 17px, $color-white);
+		@include font(14px, 17px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			font-size: 13px;

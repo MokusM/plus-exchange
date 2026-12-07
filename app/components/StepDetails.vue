@@ -68,7 +68,7 @@ const details = useLanguage().localize(detailsTexts);
 		padding: 23px 0 47px;
 		font-weight: 500;
 
-		@include font(14px, 17px, $color-white);
+		@include font(14px, 17px, $color-text);
 
 		@include media($breakpoint-mobile) {
 			padding: 10px 0 19px;
@@ -184,7 +184,7 @@ const details = useLanguage().localize(detailsTexts);
 		height: 22px;
 		margin-right: 10px;
 		border-radius: 4px;
-		background: $color-dark;
+		background: $color-surface;
 
 		.icon-check {
 			opacity: 0;
@@ -210,7 +210,7 @@ const details = useLanguage().localize(detailsTexts);
 		font-weight: 500;
 		opacity: var(--opacity-half);
 
-		@include font(13px, 16px, $color-white);
+		@include font(13px, 16px, $color-text);
 	}
 }
 </style>
