@@ -13,6 +13,7 @@ export default [
 				...globals.node,
 				clearError: 'readonly',
 				defineNuxtConfig: 'readonly',
+				definePageMeta: 'readonly',
 				navigateTo: 'readonly',
 				useHead: 'readonly',
 				useRoute: 'readonly',

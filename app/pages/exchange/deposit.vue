@@ -4,7 +4,7 @@ import { useLanguage } from '~/composables/useLanguage';
 
 const text = useLanguage().localize(steps);
 
-useHead({ title: () => text.value.pageTitles.deposit });
+definePageMeta({ titleKey: 'deposit' });
 </script>
 
 <template>

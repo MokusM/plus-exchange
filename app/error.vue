@@ -12,8 +12,7 @@ const texts = useLanguage().localize(errorPage);
 const code = computed(() => Number(props.error.statusCode) || 500);
 const content = computed(() => (code.value === 404 ? texts.value.notFound : texts.value.failed));
 
-useAppHead();
-useHead({ title: () => content.value.title });
+useAppHead((language) => (code.value === 404 ? errorPage[language].notFound.title : errorPage[language].failed.title));
 
 const goHome = () => clearError({ redirect: '/' });
 </script>

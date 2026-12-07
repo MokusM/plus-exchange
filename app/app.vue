@@ -1,7 +1,10 @@
 <script setup>
+import { steps } from '~/constants/steps';
 import { useAppHead } from '~/composables/useAppHead';
 
-useAppHead();
+const route = useRoute();
+
+useAppHead((code) => steps[code].pageTitles[route.meta.titleKey]);
 </script>
 
 <template>
