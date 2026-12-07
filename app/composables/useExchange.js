@@ -39,7 +39,7 @@ const defaults = () => ({
 	sendEmail: false,
 });
 
-const storageKey = 'plus-exchange';
+const storageKey = 'plus-exchange-v1';
 const keys = Object.keys(defaults());
 
 const readSaved = () => {

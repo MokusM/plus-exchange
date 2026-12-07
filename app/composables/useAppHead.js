@@ -4,7 +4,7 @@ import { languages } from '~/constants/header';
 import { useLanguage } from '~/composables/useLanguage';
 
 const codes = languages.map((item) => item.code);
-const themeScript = "if (localStorage.getItem('plus-theme') === 'light') document.documentElement.classList.add('light')";
+const themeScript = "try { if (localStorage.getItem('plus-theme') === 'light') document.documentElement.classList.add('light'); } catch {}";
 
 const fullTitle = (title) => (title && title !== 'PLUS' ? `PLUS — ${title}` : 'PLUS');
 
