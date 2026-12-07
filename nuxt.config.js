@@ -1,6 +1,5 @@
 export default defineNuxtConfig({
 	compatibilityDate: '2026-11-28',
-	modules: ['@vueuse/nuxt'],
 	css: ['~/assets/scss/main.scss'],
 	experimental: {
 		defaults: {

@@ -16,7 +16,6 @@
 	},
 	"dependencies": {
 		"@vueuse/core": "^15.1.0",
-		"@vueuse/nuxt": "^15.1.0",
 		"gsap": "^3.15.1",
 		"nuxt": "~4.5.2",
 		"uqr": "^0.1.3",
