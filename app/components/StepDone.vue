@@ -16,14 +16,14 @@ const items = computed(() => [
 		title: done.value.receiveTitle,
 		icon: to.value.icon,
 		value: receiveAmount.value,
-		text: state.value.address || order.payoutAddress,
+		text: state.value.address || order.receiveAddress,
 		hash: order.hash,
 	},
 	{
 		title: done.value.depositTitle,
 		icon: from.value.icon,
 		value: giveAmount.value,
-		text: order.payoutAddress,
+		text: order.depositAddress,
 		hash: order.hash,
 	},
 ]);
