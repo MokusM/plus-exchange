@@ -13,10 +13,8 @@ const footer = useLanguage().localize(footerTexts);
 				<a
 					v-for="(link, index) in footer.links"
 					:key="`footer-link-${index}`"
-					href="#"
 					class="footer__link"
 					:class="{ 'footer__link--first': index === 0 }"
-					@click.prevent
 				>
 					{{ link }}
 				</a>

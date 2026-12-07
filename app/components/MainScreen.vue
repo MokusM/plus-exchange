@@ -26,7 +26,7 @@ useParallax(() => [
 			</div>
 			<h1 ref="title" class="main-screen__title">{{ mainScreen.title }}</h1>
 			<div class="main-screen__row">
-				<a href="#" class="main-screen__bot" @click.prevent>
+				<a class="main-screen__bot">
 					<img class="main-screen__bot-image" :src="botImageSource" :alt="mainScreen.botTitle" />
 				</a>
 				<ul class="main-info">

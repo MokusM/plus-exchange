@@ -50,6 +50,7 @@ onClickOutside(languageBox, () => {
 					type="button"
 					class="language__select"
 					:aria-label="`${text.languageLabel}: ${language.title}`"
+					:title="`${text.languageLabel}: ${language.title}`"
 					:aria-expanded="isLanguageOpen"
 					@click="isLanguageOpen = !isLanguageOpen"
 					@keydown.esc="isLanguageOpen = false"
@@ -69,6 +70,7 @@ onClickOutside(languageBox, () => {
 							class="language__link"
 							:lang="item.code"
 							:aria-label="item.title"
+							:title="item.title"
 							:aria-current="item.code === language.code"
 							@click="selectLanguage(item.code)"
 						>
