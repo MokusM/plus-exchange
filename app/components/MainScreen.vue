@@ -143,13 +143,13 @@ useParallax(() => [
 
 		@include media($breakpoint-mobile) {
 			padding: 0 8px;
-			font-size: 9px;
+			font-size: 11px;
 			line-height: 11px;
 		}
 
 		@include media($breakpoint-small) {
-			padding: 0 6px;
-			font-size: 8px;
+			padding: 0 5px;
+			font-size: 10px;
 		}
 
 		&:first-child {
