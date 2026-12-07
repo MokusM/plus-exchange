@@ -54,12 +54,12 @@ const copy = async (value, element, message) => {
 
 <template>
 	<div class="step-deposit">
-		<h2 class="step-title">
-			{{ deposit.title }} <span class="step-deposit__amount"><span ref="amount">{{ giveValue }}</span> {{ from.code }}</span>
+		<div class="step-title">
+			<h2 class="step-deposit__title">{{ deposit.title }} <span class="step-deposit__amount"><span ref="amount">{{ giveValue }}</span> {{ from.code }}</span></h2>
 			<button type="button" class="step-deposit__copy" :aria-label="deposit.copyLabel" @click="copy(giveValue, amount, deposit.amountCopied)">
 				<i class="icon-copy" aria-hidden="true"></i>
 			</button>
-		</h2>
+		</div>
 		<p class="step-deposit__description">{{ deposit.description }}</p>
 		<div class="deposit-address">
 			<h3 class="deposit-address__title">{{ deposit.addressTitle }}</h3>
@@ -94,6 +94,11 @@ const copy = async (value, element, message) => {
 
 <style scoped lang="scss">
 .step-deposit {
+	&__title {
+		display: inline;
+		font-weight: inherit;
+	}
+
 	&__amount {
 		color: $color-accent-text;
 	}
