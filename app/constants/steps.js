@@ -41,13 +41,13 @@ export const steps = {
 export const details = {
 	uk: {
 		title: '1. Оберіть монети для обміну та вкажіть суму.',
-		description: 'Будь ласка, уважно перевірте адресу отримувача й деталі замовлення, потім натисніть кнопку «Обмін»',
+		description: 'Будь ласка, уважно перевірте адресу отримувача й деталі заявки, потім натисніть кнопку «Обмін»',
 		address: { label: 'Адреса', placeholder: 'Введіть адресу гаманця ...' },
 		identifier: { label: 'Ідентифікатор', placeholder: 'Введіть ідентифікатор ...' },
 		email: { label: 'Пошта', placeholder: 'Ваш email ...' },
 		checks: [
 			{ name: 'forget', title: 'Не запам’ятовувати введені дані' },
-			{ name: 'rules', title: 'З правилами сервісу ознайомлений і згоден', required: true },
+			{ name: 'rules', title: 'Приймаю правила сервісу', required: true },
 			{ name: 'sendEmail', title: 'Отримати деталі на пошту' },
 		],
 		info: 'Остаточний обмінний курс буде фіксованим',
@@ -69,13 +69,13 @@ export const details = {
 	},
 	pl: {
 		title: '1. Wybierz monety do wymiany i podaj kwotę.',
-		description: 'Prosimy dokładnie sprawdzić adres odbiorcy i szczegóły zamówienia, a następnie kliknąć przycisk „Wymiana”',
+		description: 'Prosimy dokładnie sprawdzić adres odbiorcy i szczegóły zlecenia, a następnie kliknąć przycisk „Wymiana”',
 		address: { label: 'Adres', placeholder: 'Wpisz adres portfela ...' },
 		identifier: { label: 'Identyfikator', placeholder: 'Wpisz identyfikator ...' },
 		email: { label: 'E-mail', placeholder: 'Twój e-mail ...' },
 		checks: [
 			{ name: 'forget', title: 'Nie zapamiętuj wprowadzonych danych' },
-			{ name: 'rules', title: 'Zapoznałem się z regulaminem i akceptuję go', required: true },
+			{ name: 'rules', title: 'Akceptuję regulamin serwisu', required: true },
 			{ name: 'sendEmail', title: 'Wyślij szczegóły na e-mail' },
 		],
 		info: 'Ostateczny kurs wymiany będzie stały',

@@ -1,5 +1,5 @@
 <script setup>
-import { order, orderLabels } from '~/constants/order';
+import { orderLabels } from '~/constants/order';
 import { useLanguage } from '~/composables/useLanguage';
 
 defineProps({
@@ -39,7 +39,7 @@ const labels = useLanguage().localize(orderLabels);
 					<div class="order-info__col">
 						<div class="order-info__value">{{ item.value }}</div>
 						<div v-if="item.text" class="order-info__text">{{ item.text }}</div>
-						<div v-if="item.hash" class="order-info__hash">{{ order.hashLabel }} <span>{{ item.hash }}</span></div>
+						<div v-if="item.hash" class="order-info__hash">{{ labels.hash }} <span>{{ item.hash }}</span></div>
 					</div>
 				</div>
 			</template>

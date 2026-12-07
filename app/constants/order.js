@@ -1,5 +1,4 @@
 export const order = {
-	hashLabel: 'Hash:',
 	id: 'demoafce9ace8',
 	depositAddress: 'bc1qexamplegz6k3gutu7knzqk9n4k8rfcphgldemo',
 	receiveAddress: 'bc1qexamplerk7knzqk9n4k8rfcpzhglnqr45tdemo',
@@ -8,7 +7,7 @@ export const order = {
 };
 
 export const orderLabels = {
-	uk: { id: 'Номер заявки:' },
-	en: { id: 'Order ID:' },
-	pl: { id: 'Nr zlecenia:' },
+	uk: { id: 'Номер заявки:', hash: 'Хеш:' },
+	en: { id: 'Order ID:', hash: 'Hash:' },
+	pl: { id: 'Nr zlecenia:', hash: 'Hash:' },
 };
