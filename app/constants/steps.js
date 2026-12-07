@@ -96,6 +96,9 @@ export const deposit = {
 		next: 'Платіж надіслано',
 		copy: 'Копіювати',
 		copied: 'Скопійовано',
+		amountCopied: 'Суму скопійовано',
+		addressCopied: 'Адресу депозиту скопійовано',
+		copyFailed: 'Не вдалося скопіювати: текст виділено, скопіюйте його вручну',
 		rateLock: 'Курс зафіксовано на 30 хвилин',
 	},
 	en: {
@@ -110,6 +113,9 @@ export const deposit = {
 		next: 'Payment sent',
 		copy: 'Copy',
 		copied: 'Copied',
+		amountCopied: 'Amount copied',
+		addressCopied: 'Deposit address copied',
+		copyFailed: 'Couldn’t copy: the text is selected, copy it manually',
 		rateLock: 'Rate locked for 30 minutes',
 	},
 	pl: {
@@ -124,6 +130,9 @@ export const deposit = {
 		next: 'Płatność wysłana',
 		copy: 'Kopiuj',
 		copied: 'Skopiowano',
+		amountCopied: 'Kwota skopiowana',
+		addressCopied: 'Adres depozytu skopiowany',
+		copyFailed: 'Nie udało się skopiować: tekst jest zaznaczony, skopiuj go ręcznie',
 		rateLock: 'Kurs jest stały przez 30 minut',
 	},
 };

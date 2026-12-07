@@ -1,14 +1,14 @@
 <script setup>
-import { computed } from 'vue';
+import { ref, computed, nextTick } from 'vue';
 import { renderSVG } from 'uqr';
-import { useClipboard } from '@vueuse/core';
+import { useTimeoutFn } from '@vueuse/core';
 import OrderInfo from '~/components/OrderInfo.vue';
 import { deposit as depositTexts } from '~/constants/steps';
 import { order, orderLabels } from '~/constants/order';
 import { useExchange } from '~/composables/useExchange';
 import { useLanguage } from '~/composables/useLanguage';
 
-const { state, from, to, giveAmount, rate } = useExchange();
+const { state, from, to, giveValue, giveAmount, rate } = useExchange();
 const { localize } = useLanguage();
 const deposit = localize(depositTexts);
 const labels = localize(orderLabels);
@@ -28,14 +28,35 @@ const items = computed(() => [
 	},
 ]);
 
-const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
+const amount = ref(null);
+const address = ref(null);
+const copiedText = ref('');
+const status = ref('');
+const { start: resetCopied } = useTimeoutFn(() => {
+	copiedText.value = '';
+}, 1500, { immediate: false });
+
+const copy = async (value, element, message) => {
+	status.value = '';
+	await nextTick();
+
+	try {
+		await navigator.clipboard.writeText(value);
+		copiedText.value = value;
+		status.value = message;
+		resetCopied();
+	} catch {
+		window.getSelection().selectAllChildren(element);
+		status.value = deposit.value.copyFailed;
+	}
+};
 </script>
 
 <template>
 	<div class="step-deposit">
 		<div class="step-title">
-			{{ deposit.title }} <span class="step-deposit__amount">{{ giveAmount }}</span>
-			<button type="button" class="step-deposit__copy" :aria-label="deposit.copyLabel" @click="copy(giveAmount)">
+			{{ deposit.title }} <span class="step-deposit__amount"><span ref="amount">{{ giveValue }}</span> {{ from.code }}</span>
+			<button type="button" class="step-deposit__copy" :aria-label="deposit.copyLabel" @click="copy(giveValue, amount, deposit.amountCopied)">
 				<i class="icon-copy"></i>
 			</button>
 		</div>
@@ -46,10 +67,10 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 				<div class="deposit-address__icon">
 					<img class="deposit-address__icon-image" :src="from.icon" alt="" />
 				</div>
-				<span class="deposit-address__value">{{ order.depositAddress }}</span>
+				<span ref="address" class="deposit-address__value">{{ order.depositAddress }}</span>
 			</div>
-			<button type="button" class="deposit-address__copy" @click="copy(order.depositAddress)">
-				{{ copied && copiedText === order.depositAddress ? deposit.copied : deposit.copy }}
+			<button type="button" class="deposit-address__copy" @click="copy(order.depositAddress, address, deposit.addressCopied)">
+				{{ copiedText === order.depositAddress ? deposit.copied : deposit.copy }}
 				<i class="deposit-address__copy-icon icon-copy"></i>
 			</button>
 			<div class="deposit-address__rate"><i class="deposit-address__rate-icon icon-lock-time"></i> <span>{{ deposit.rateLock }}</span></div>
@@ -67,6 +88,7 @@ const { copy, copied, text: copiedText } = useClipboard({ legacy: true });
 				<i class="step-deposit__next-icon icon-arr-right"></i>
 			</NuxtLink>
 		</div>
+		<p class="visually-hidden" role="status">{{ status }}</p>
 	</div>
 </template>
 

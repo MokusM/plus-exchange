@@ -73,7 +73,8 @@ export const useExchange = createSharedComposable(() => {
 	const hasAmount = computed(() => toNumber(state.value.give) > 0);
 	const give = computed(() => (hasAmount.value ? state.value.give : exchange.defaultGive));
 	const receive = computed(() => (hasAmount.value ? state.value.receive : convert(exchange.defaultGive, from.value, to.value)));
-	const giveAmount = computed(() => `${formatNumber(toNumber(give.value))} ${from.value.code}`);
+	const giveValue = computed(() => formatNumber(toNumber(give.value)));
+	const giveAmount = computed(() => `${giveValue.value} ${from.value.code}`);
 	const receiveAmount = computed(() => `${formatNumber(toNumber(receive.value))} ${to.value.code}`);
 	const rate = computed(() => {
 		const value = formatNumber(to.value.rate / from.value.rate);
@@ -136,5 +137,5 @@ export const useExchange = createSharedComposable(() => {
 		isLoaded = true;
 	});
 
-	return { state, from, to, giveAmount, receiveAmount, rate, setGive, setReceive, setFrom, setTo, swap, finish };
+	return { state, from, to, giveValue, giveAmount, receiveAmount, rate, setGive, setReceive, setFrom, setTo, swap, finish };
 });
