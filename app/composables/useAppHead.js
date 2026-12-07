@@ -1,4 +1,5 @@
 import { computed } from 'vue';
+import boldFont from '~/assets/fonts/Montserrat-Bold.woff2';
 import { steps } from '~/constants/steps';
 import { languages } from '~/constants/header';
 import { useLanguage } from '~/composables/useLanguage';
@@ -21,7 +22,10 @@ export function useAppHead(getTitle) {
 		title: () => text.value.title,
 		htmlAttrs: { lang: () => language.value.code },
 		meta: [{ name: 'description', content: () => text.value.description, tagPriority: 40 }],
-		link: [{ rel: 'icon', type: 'image/svg+xml', href: `${app.baseURL}favicon.svg` }],
+		link: [
+			{ rel: 'preload', as: 'font', type: 'font/woff2', href: boldFont, crossorigin: '' },
+			{ rel: 'icon', type: 'image/svg+xml', href: `${app.baseURL}favicon.svg` },
+		],
 		script: [
 			{ innerHTML: themeScript, tagPosition: 'head' },
 			{ innerHTML: () => languageScript(texts.value), tagPosition: 'head' },
